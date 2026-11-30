@@ -1,180 +1,151 @@
-# Barcode SDK Benchmark Framework
-Comprehensive benchmarking framework to compare barcode reader SDKs: **ZXing-cpp**, **ZBar**, and [Dynamsoft Barcode Reader](https://pypi.org/project/dynamsoft-barcode-reader-bundle/).
+# Barcode SDK Benchmark on the Synthetic Barcode Corpus
 
-This project focuses on **angled barcode detection** and **multiple barcode scenarios**, designed to identify and showcase competitive advantages in barcode recognition performance.
+Compare three pip-installable Python barcode readers — **zxing-cpp**, **PyZBar** and
+[Dynamsoft Barcode Reader](https://pypi.org/project/dynamsoft-barcode-reader-bundle/) —
+on the [Dynamsoft synthetic barcode corpus](https://github.com/Dynamsoft/datasets-from-dynamsoft/tree/main/synthetic-benchmark):
+8,000 JPEGs, 11,372 annotated symbols, 24 symbologies, and 200 background-only controls.
 
-![Python barcode SDK benchmark](https://www.dynamsoft.com/codepool/img/2025/11/success_rate_comparison.png)
+Every reader is scored against the same `manifest.jsonl`, so an image counts as a success
+only when every annotated payload comes back.
 
-## Key Features
+![Python barcode SDK benchmark](https://www.dynamsoft.com/codepool/img/2026/11/success_rate_comparison.png)
 
-- **Multiple SDK Support**: ZXing-Cpp, PyZBar (open-source), Dynamsoft (commercial)
-- **Dual Benchmark Modes**: 
-  - Simple benchmark with real-world dataset (170 images)
-  - Advanced benchmark with generated test scenarios
-- **Specialized Testing**: Angled barcodes (15°-75°), multiple barcodes (2-20 per image)
-- **Core Metrics**: Detection time (ms) and success rate (%)
-- **Professional Reports**: HTML reports with interactive charts and strategic insights
-- **Extensible Framework**: Easy to add new SDKs and test scenarios
+## Results
+
+One pass over all 8,000 images on Windows 11 with Python 3.14.4. The HTML report
+and charts are in `results/`. The per-image JSON log and CSV are generated locally
+when you run the benchmark.
+
+| Reader | Version | Success rate | Mean detection time |
+| --- | --- | ---: | ---: |
+| Dynamsoft Barcode Reader | 11.6.50.1028 | 84.20% | 53.96 ms |
+| ZXing-C++ | 3.1.1 | 48.64% | 16.33 ms |
+| PyZBar | 0.1.9 (libzbar 0.10.1) | 34.42% | 20.06 ms |
+
+Success here means every annotated payload in the image came back. The audited harness
+also penalizes extra predictions, so it reports 83.76%, 48.15% and 33.21% on the same
+8,000 images; the difference is 35, 39 and 97 images that matched everything but returned
+one extra prediction.
 
 ## Prerequisites
-- Install required packages:
+
+- Python 3.10 or later and the packages in `requirements.txt`:
 
     ```bash
     pip install -r requirements.txt
     ```
 
-- Dataset
-
-    Both datasets are hosted in the [Dynamsoft datasets repository](https://github.com/Dynamsoft/datasets-from-dynamsoft/tree/main/zxing-zbar).
-
-    - **Existing Dataset**: 170 real-world barcode images sourced from [Open Food Facts](https://github.com/openfoodfacts/openfoodfacts-ai/issues/15). Clone [Dynamsoft/datasets-from-dynamsoft](https://github.com/Dynamsoft/datasets-from-dynamsoft) and make its `zxing-zbar/existing_dataset` folder available here as `existing_dataset/` (a symlink or junction is fine; copying also works).
-
-    - **Generated Dataset**: A pre-generated snapshot (442 images with 400 JSON annotations, including `skewed_datamatrix`) is available at `zxing-zbar/generated_dataset` in the same repository. It can also be regenerated locally by running `advanced.py`.
-
-    For example, on Windows:
+- The synthetic corpus. Clone the dataset repository and point `--dataset` at the corpus
+  folder; nothing is downloaded at run time.
 
     ```powershell
     git clone https://github.com/Dynamsoft/datasets-from-dynamsoft.git D:\datasets-from-dynamsoft
-    New-Item -ItemType Junction -Path existing_dataset -Target D:\datasets-from-dynamsoft\zxing-zbar\existing_dataset
-    New-Item -ItemType Junction -Path generated_dataset -Target D:\datasets-from-dynamsoft\zxing-zbar\generated_dataset
     ```
 
-    On Linux/macOS, use `ln -s` instead of `New-Item -ItemType Junction`.
+    The folder you want is `synthetic-benchmark/dataset-by-format`. It contains
+    `manifest.jsonl`, `inventory.json`, the per-symbology `images/` folders and the
+    `controls/` folder. You can set `SYNTHETIC_BENCHMARK_DATASET` instead of passing
+    `--dataset` on every command.
+
+- A Dynamsoft license key in `config/benchmark_config.json`. Get a
+  [30-day free trial license](https://www.dynamsoft.com/customer/license/trialLicense/?product=dcv&package=cross-platform).
+
+## Reader configuration
+
+All three readers get one call per image, the same OpenCV array, and no preprocessing or
+retry pass, so the numbers measure the libraries rather than a binarization pipeline.
+
+| Reader | Settings |
+| --- | --- |
+| Dynamsoft Barcode Reader | `ReadBarcodes_Default` preset widened to `BF_ALL`, `expectedBarcodesCount = 0`, one thread per task |
+| ZXing-C++ | every format, `try_rotate`, `try_downscale`, `try_invert`, `LocalAverage` binarizer, `Plain` text mode, EAN add-on `Read` |
+| PyZBar | `pyzbar.decode(image)` with every symbology the bundled zbar supports; pyzbar exposes no binarizer, rotation or multi-symbol controls |
 
 ## Usage
 
-This project provides two benchmark programs:
-- **simple.py** - Quick benchmark using existing dataset (real-world barcode images)
-- **advanced.py** - Comprehensive benchmark with dataset selection and detailed analysis
+### Simple benchmark (simple.py)
 
-### Option 1: Simple Benchmark (simple.py)
-
-1. Obtain a [30-day trial license](https://www.dynamsoft.com/customer/license/trialLicense/?product=dcv&package=cross-platform) and update the code with the license key in `simple.py`.
-    
-    ```python
-    from dynamsoft_barcode_reader_bundle import *
-    error_code, error_message = LicenseManager.init_license(
-        "LICENSE-KEY")
-    ```
-
-2. Run the Python script:
-
-    ```bash
-    # Test with a single image
-    python simple.py -i <image_file>
-    
-    # Run benchmark on existing dataset (default: existing_dataset/)
-    python simple.py -d existing_dataset
-    ```
-    
-    **ZXing**
-    
-    ![python zxing barcode detection](https://www.dynamsoft.com/codepool/img/2024/08/python-zxing-barcode-detection.png)
-
-    **ZBar**
-
-    ![python zxing barcode detection](https://www.dynamsoft.com/codepool/img/2024/08/python-zbar-barcode-detection.png)
-
-    **Dynamsoft Barcode Reader**
-    
-    ![python zxing barcode detection](https://www.dynamsoft.com/codepool/img/2024/08/python-dbr-barcode-detection.png)
-
-### Option 2: Advanced Benchmark (advanced.py)
-
-Run the comprehensive benchmark with interactive dataset selection:
+Per-image report in `benchmark.xlsx`: one row per image, the expected payloads, and a
+Passed or Failed result for each reader.
 
 ```bash
-python advanced.py
+# A single image, with OpenCV windows showing what each reader found
+python simple.py -i image.jpg
+
+# The whole corpus, or a folder of your own images
+python simple.py -d D:/datasets-from-dynamsoft/synthetic-benchmark/dataset-by-format
 ```
 
-This will:
-1. **Select dataset**: Choose between generated dataset, existing dataset, or both
-2. **Generate test data** (if using generated dataset and not already created)
-3. **Run benchmark tests** with enabled SDKs
-4. **Analyze results** and generate reports in `results/`
+`simple.py` also accepts a plain folder without a manifest. In that case the expected value
+is read from the file name, which is the older convention used by the 170-image Open Food
+Facts dataset. The workbook is generated locally and is not committed.
 
-The program will automatically detect which datasets are available and allow you to:
-- Use **generated dataset** for controlled testing (angled barcodes, multiple barcodes, etc.)
-- Use **existing dataset** for real-world barcode testing (170 images)
-- Use **both datasets** for comprehensive benchmarking
+### Full benchmark (run_benchmark.py)
 
-## 🔧 Configuration
-
-Edit `config/benchmark_config.json` to enable/disable SDKs and configure settings:
-
-```json
-{
-  "libraries": {
-    "zxing_cpp": {
-      "enabled": true
-    },
-    "pyzbar": {
-      "enabled": true
-    },
-    "dynamsoft": {
-      "enabled": false,
-      "license": "YOUR_LICENSE_KEY_HERE"
-    }
-  },
-  "test_data": {
-    "num_samples": 50
-  }
-}
+```bash
+python run_benchmark.py --dataset D:/datasets-from-dynamsoft/synthetic-benchmark/dataset-by-format
 ```
 
-**Note**: Dynamsoft Barcode Reader requires a valid license key. Visit [Dynamsoft's website](https://www.dynamsoft.com/customer/license/trialLicense/?product=dcv&package=cross-platform) to obtain one.
+Options:
 
-## Test Scenarios
+- `--limit N` — score the first N images (smoke test).
+- `--scenario clean rotation` — restrict the run to manifest scenarios.
+- `--libraries zxing_cpp pyzbar` — run a subset of the configured readers.
+- `--no-charts` — skip chart rendering.
 
-### 1. Single Barcodes (Baseline)
-- Barcode types: CODE128, CODE39, EAN13, EAN8, ITF, QR_CODE
-- Clean images for establishing performance baselines
-- Measures basic detection capabilities
+The run writes `results/detailed_results.json` (every decode, with timing),
+`results/summary_results.csv`, `results/benchmark_report.html` and `results/charts/`.
+On the full corpus expect 15–20 minutes, dominated by Dynamsoft.
 
-### 2. Angled Barcodes (Key Focus)
-- Rotation angles: 15°, 30°, 45°, 60°, 75°
-- Tests SDK ability to handle rotated/tilted barcodes
-- **Critical for real-world mobile scanning** where camera angle varies
-- Identifies competitive advantage in flexible positioning
+### Interactive walkthrough (advanced.py)
 
-### 3. Multiple Barcodes (Key Focus)
-- Barcode counts: 2, 5, 10, 15, 20 per image
-- Tests batch processing and scalability
-- **Important for inventory, logistics, and warehouse applications**
-- Demonstrates efficiency in high-density scanning scenarios
+`advanced.py` runs the same three steps — load the manifest, decode every image, analyze
+and report — with verbose console output.
 
-### 4. Challenging Conditions
-- Combined tests with noise, blur, occlusion, and perspective distortion
-- Validates robustness under real-world degraded conditions
-
-### 5. Existing Dataset (Real-world Testing)
-- 170 real-world barcode images from production environments
-- Various barcode types including EAN, UPC, CODE128, CODE39
-- Tests practical performance with authentic scanning conditions
-
-## Project Structure
-
-```
-├── simple.py                   # Simple benchmark using existing dataset
-├── advanced.py                 # Advanced benchmark with dataset selection
-├── existing_dataset/           # Real-world images (linked from datasets-from-dynamsoft)
-├── generated_dataset/          # Test cases (linked or created by advanced.py)
-│   ├── single_barcode/
-│   ├── angled_barcodes/
-│   ├── multiple_barcodes/
-│   ├── challenging_conditions/
-│   └── skewed_datamatrix/
-├── results/                    # Benchmark results and reports
-├── src/                        # Benchmark framework modules
-└── config/                     # Configuration files
+```bash
+python advanced.py --dataset D:/datasets-from-dynamsoft/synthetic-benchmark/dataset-by-format
 ```
 
-## Supported Barcode Types
+## Test scenarios
 
-**1D Barcodes**: CODE_128, CODE_39, EAN_13, EAN_8, UPC_A, UPC_E, ITF, CODABAR
+The corpus labels every image with a scenario, a severity and its annotated symbols. The
+runner maps them onto the report buckets:
 
-**2D Barcodes**: QR_CODE, DATA_MATRIX, PDF_417, AZTEC (support varies by SDK)
+| Bucket | What it contains |
+| --- | --- |
+| single | clean frames with one symbol |
+| multiple | frames with 2–16 symbols |
+| angled | `rotation` and `frame_rotation` frames |
+| challenging | perspective, blur, noise, low resolution, low contrast, occlusion, glare, JPEG compression and combined effects |
+| control | 200 background-only images where an empty response is correct |
 
+## Supported symbologies
+
+| Reader | Symbologies |
+| --- | ---: |
+| Dynamsoft Barcode Reader | 23 of 24 |
+| ZXing-C++ | 16 of 24 |
+| PyZBar (bundled zbar 0.10.1) | 11 of 24 |
+
+1D: Codabar, Code 39, Code 93, Code 128, EAN-8, EAN-13, GS1-128, IATA 2 of 5, Interleaved 2 of 5,
+MSI, Pharmacode, UPC-A, UPC-E. Postal: KIX, POSTNET, Royal Mail, USPS Intelligent Mail.
+2D: Aztec, Data Matrix, DotCode, MaxiCode, Micro QR, PDF417, QR Code.
+
+## Project structure
+
+```
+├── simple.py                   # Per-image benchmark with an Excel report
+├── run_benchmark.py            # Full corpus benchmark, charts and HTML report
+├── advanced.py                 # Same pipeline with verbose console output
+├── config/benchmark_config.json
+├── src/
+│   ├── synthetic_dataset.py    # manifest.jsonl -> test cases
+│   ├── barcode_readers.py      # ZXing-C++, PyZBar and Dynamsoft adapters
+│   ├── benchmark_framework.py  # timing, matching, result records
+│   └── performance_analysis.py # statistics, charts, HTML report
+└── results/
+```
 
 ## Blog
-[Comparing Barcode Scanning in Python: ZXing vs. ZBar vs. Dynamsoft Barcode Reader](https://www.dynamsoft.com/codepool/python-zxing-zbar-barcode.html)
+
+[Python Barcode Library Benchmark: ZXing vs ZBar vs Dynamsoft](https://www.dynamsoft.com/codepool/python-zxing-zbar-barcode.html)

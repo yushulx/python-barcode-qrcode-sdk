@@ -1,72 +1,56 @@
 #!/usr/bin/env python3
 """
-Main Benchmark Execution Script
-Simplified workflow for barcode SDK benchmarking.
+Barcode Reader Benchmark Runner
+Scores ZXing-C++, PyZBar and Dynamsoft Barcode Reader on the Dynamsoft
+synthetic barcode corpus (8,000 images, 11,372 annotated symbols).
 """
 
 import sys
-import os
+import json
+import argparse
 from pathlib import Path
-import shutil
 
 # Add src directory to Python path
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
-from src.test_data_generator import TestDataGenerator
 from src.benchmark_framework import BenchmarkFramework
 from src.barcode_readers import create_reader
+from src.synthetic_dataset import default_dataset, load_test_cases, summarize
 from src.performance_analysis import PerformanceAnalyzer, ReportGenerator
-import json
 
 
-def step1_generate_test_data(num_samples=20):
-    """Step 1: Generate test data with barcodes at various angles and counts."""
+def step1_load_test_cases(dataset_dir: str, limit: int = 0, scenarios=None) -> list:
+    """Step 1: Load the verified synthetic corpus manifest."""
     print("\n" + "="*60)
-    print("STEP 1: GENERATING TEST DATA")
+    print("STEP 1: LOADING SYNTHETIC CORPUS")
     print("="*60)
-    
-    # Clear existing test data to avoid accumulation
-    test_data_path = Path("generated_dataset")
-    if test_data_path.exists():
-        print("\n🗑️  Clearing existing test data...")
-        for subdir in ["single_barcode", "angled_barcodes", "multiple_barcodes", "challenging_conditions"]:
-            subdir_path = test_data_path / subdir
-            if subdir_path.exists():
-                shutil.rmtree(subdir_path)
-                print(f"   Cleared {subdir}/")
-    
-    generator = TestDataGenerator("generated_dataset")
-    
-    # Generate comprehensive test dataset
-    print(f"\nGenerating {num_samples} test samples...")
-    generator.generate_test_dataset(num_samples)
-    
-    print("\n✅ Test data generation completed!")
-    print(f"📁 Test data saved in: generated_dataset/")
-    print("   - single_barcode/     (single barcode tests)")
-    print("   - angled_barcodes/    (rotated barcode tests - KEY FOCUS)")
-    print("   - multiple_barcodes/  (multiple barcode tests - KEY FOCUS)")
-    
+    print(f"\n📁 Dataset: {dataset_dir}")
 
-def step2_run_benchmark(dataset_choice='generated'):
+    test_cases = load_test_cases(Path(dataset_dir), limit=limit, scenarios=scenarios)
+    corpus = summarize(test_cases)
+
+    print(f"\n✅ Loaded {corpus['images']:,} images with {corpus['symbols']:,} annotated symbols")
+    for bucket in ("single", "multiple", "angled", "challenging", "control"):
+        if corpus.get(bucket):
+            print(f"   {bucket:12s} {corpus[bucket]:,} images")
+    return test_cases
+
+
+def step2_run_benchmark(config_path: str, test_cases: list) -> list:
     """Step 2: Run benchmark with all enabled SDKs."""
     print("\n" + "="*60)
     print("STEP 2: RUNNING BENCHMARK")
     print("="*60)
-    
-    # Load configuration
-    config_path = "config/benchmark_config.json"
+
     with open(config_path, 'r') as f:
         config = json.load(f)
-    
-    # Initialize framework
+
     framework = BenchmarkFramework(config_path)
-    
-    # Set up readers
+
     print("\n🔧 Setting up barcode readers...")
     libraries_config = config.get('libraries', {})
     reader_count = 0
-    
+
     for library_name, lib_config in libraries_config.items():
         if lib_config.get('enabled', False):
             try:
@@ -76,50 +60,26 @@ def step2_run_benchmark(dataset_choice='generated'):
                 reader_count += 1
             except Exception as e:
                 print(f"   ❌ {library_name}: {e}")
-    
+
     if reader_count == 0:
         print("\n❌ No enabled readers found in configuration!")
-        print("Please enable at least one reader in config/benchmark_config.json")
         return None
-    
-    # Load test cases
-    print("\n📋 Loading test cases...")
-    if dataset_choice == 'generated':
-        framework.add_test_cases_from_directory("generated_dataset", "*.json")
-        if len(framework.test_cases) == 0:
-            print("\n❌ No test cases found in generated_dataset!")
-            print("Please run Step 1 first to generate test data.")
-            return None
-    elif dataset_choice == 'existing':
-        framework.add_test_cases_from_images("existing_dataset", "*.jpg")
-        if len(framework.test_cases) == 0:
-            print("\n❌ No test cases found in existing_dataset!")
-            print("Please download and extract the existing dataset to existing_dataset/ folder.")
-            return None
-    else:  # both
-        framework.add_test_cases_from_directory("generated_dataset", "*.json")
-        framework.add_test_cases_from_images("existing_dataset", "*.jpg")
-        if len(framework.test_cases) == 0:
-            print("\n❌ No test cases found in either dataset!")
-            return None
-    
-    print(f"   Loaded {len(framework.test_cases)} test cases")
-    
-    # Run benchmark
+
+    print(f"\n📋 Adding {len(test_cases):,} test cases...")
+    for test_case in test_cases:
+        framework.add_test_case(test_case)
+
     print("\n🏃 Running benchmark tests...")
-    print("This may take several minutes depending on the number of tests...")
-    
+    print("This may take a while on the full corpus...")
     results = framework.run_all_tests()
-    
-    # Save results
+
     print("\n💾 Saving results...")
     output_dir = "results"
     framework.save_results(output_dir)
-    
-    print(f"\n✅ Benchmark completed!")
+
+    print("\n✅ Benchmark completed!")
     print(f"   Total tests run: {len(results)}")
     print(f"   Results saved to: {output_dir}/")
-    
     return results
 
 
@@ -214,97 +174,41 @@ def step3_analyze_results(results):
 
 def main():
     """Main execution function."""
+    parser = argparse.ArgumentParser(description="Barcode SDK benchmark on the synthetic corpus")
+    parser.add_argument("--config", default="config/benchmark_config.json")
+    parser.add_argument("--dataset", default=None,
+                        help="Path to synthetic-benchmark/dataset-by-format")
+    parser.add_argument("--scenario", nargs="+", default=None,
+                        help="Only run these manifest scenarios, e.g. clean rotation")
+    parser.add_argument("--limit", type=int, default=0,
+                        help="Smoke-test prefix size; 0 runs the whole corpus")
+    args = parser.parse_args()
+
     print("\n" + "="*60)
     print("BARCODE SDK BENCHMARK")
-    print("Comparing: ZXing-Cpp, PyZBar, Dynamsoft*")
-    print("(*Commercial SDKs - configure license keys to enable)")
+    print("Comparing: ZXing-C++, PyZBar, Dynamsoft Barcode Reader")
     print("="*60)
-    
-    print("\nThis benchmark will:")
-    print("1. Select dataset (generated/existing/both)")
-    print("2. Generate test data if needed (for generated dataset)")
-    print("3. Run benchmark tests with enabled SDKs")
-    print("4. Analyze results and generate reports")
-    
-    # Check available datasets
-    generated_path = Path("generated_dataset")
-    existing_path = Path("existing_dataset")
-    
-    has_generated = False
-    has_existing = False
-    
-    if generated_path.exists():
-        json_files = list(generated_path.rglob("*.json"))
-        has_generated = len(json_files) > 0
-    
-    if existing_path.exists():
-        jpg_files = list(existing_path.glob("*.jpg")) + list(existing_path.glob("*.png"))
-        has_existing = len(jpg_files) > 0
-    
-    print("\n📁 Available datasets:")
-    print(f"   Generated dataset: {'✅ Found' if has_generated else '❌ Not found'}")
-    if has_generated:
-        print(f"      ({len(list(generated_path.rglob('*.json')))} test cases)")
-    print(f"   Existing dataset:  {'✅ Found' if has_existing else '❌ Not found'}")
-    if has_existing:
-        print(f"      ({len(list(existing_path.glob('*.jpg')) + list(existing_path.glob('*.png')))} images)")
-    
-    # Dataset selection
-    print("\n🔍 Select dataset to benchmark:")
-    print("   1. Generated dataset (auto-generated test cases)")
-    print("   2. Existing dataset (real-world barcode images)")
-    print("   3. Both datasets")
-    
-    dataset_choice = input("\nYour choice (1/2/3, default 1): ").strip()
-    if dataset_choice == '2':
-        dataset_type = 'existing'
-    elif dataset_choice == '3':
-        dataset_type = 'both'
-    else:
-        dataset_type = 'generated'
-    
-    # Check if test data exists
-    test_data_path = Path("generated_dataset")
-    has_test_data = False
-    if test_data_path.exists():
-        # Check for JSON metadata files
-        json_files = list(test_data_path.rglob("*.json"))
-        has_test_data = len(json_files) > 0
-    
-    # Handle generated dataset generation if needed
-    if dataset_type in ['generated', 'both']:
-        if not has_test_data:
-            print("\n⚠️  No generated test data found. Will generate test data first.")
-            choice = input("\nPress Enter to continue or 'q' to quit: ").strip().lower()
-            if choice == 'q':
-                print("Exiting...")
-                return
-        else:
-            regenerate = input("\nRegenerate test data? (y/N): ").strip().lower()
-            if regenerate == 'y':
-                has_test_data = False
-    
+
+    with open(args.config, 'r') as f:
+        config = json.load(f)
+    dataset_dir = args.dataset or config.get("output", {}).get("dataset_directory") or str(default_dataset())
+
     try:
-        # Step 1: Generate test data (if needed)
-        if not has_test_data:
-            num_samples = input("\nNumber of test samples to generate (default 20): ").strip()
-            num_samples = int(num_samples) if num_samples.isdigit() else 20
-            step1_generate_test_data(num_samples)
-        
-        # Step 2: Run benchmark
+        test_cases = step1_load_test_cases(dataset_dir, args.limit, args.scenario)
+        if not test_cases:
+            print("\n❌ No test cases loaded.")
+            return
+
         print("\n" + "-"*60)
-        input("Press Enter to run benchmark (or Ctrl+C to exit)...")
-        results = step2_run_benchmark(dataset_type)
-        
+        results = step2_run_benchmark(args.config, test_cases)
+
         if results is None:
             print("\n❌ Benchmark failed. Please check the errors above.")
             return
-        
-        # Step 3: Analyze results
+
         print("\n" + "-"*60)
-        input("Press Enter to analyze results (or Ctrl+C to exit)...")
         step3_analyze_results(results)
-        
+
         print("\n" + "="*60)
         print("🎉 BENCHMARK COMPLETED SUCCESSFULLY!")
         print("="*60)
@@ -313,7 +217,7 @@ def main():
         print("   - results/summary_results.csv    (summary table)")
         print("   - results/benchmark_report.html  (full report)")
         print("   - results/charts/                (performance charts)")
-        
+
     except KeyboardInterrupt:
         print("\n\n⏹️  Benchmark interrupted by user.")
         sys.exit(0)

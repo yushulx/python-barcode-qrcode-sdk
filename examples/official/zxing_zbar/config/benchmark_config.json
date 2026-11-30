@@ -1,7 +1,7 @@
 {
     "benchmark_settings": {
-        "num_iterations": 100,
-        "warmup_iterations": 10,
+        "num_iterations": 1,
+        "warmup_iterations": 0,
         "output_formats": [
             "json",
             "csv",
@@ -10,63 +10,14 @@
         "save_intermediate_results": true,
         "enable_gpu_acceleration": false
     },
-    "test_image_settings": {
-        "image_sizes": [
-            {
-                "width": 800,
-                "height": 600
-            },
-            {
-                "width": 1920,
-                "height": 1080
-            },
-            {
-                "width": 3840,
-                "height": 2160
-            }
-        ],
-        "dpi": 300,
-        "format": "PNG",
-        "rotation_angles": [
-            0,
-            15,
-            30,
-            45,
-            60,
-            75,
-            90
-        ],
-        "noise_levels": [
-            0,
-            5,
-            10,
-            15,
-            20
-        ],
-        "multiple_barcode_counts": [
-            2,
-            5,
-            10,
-            20
-        ]
-    },
-    "barcode_types": {
-        "supported_1d": [
-            "CODE_128",
-            "CODE_39",
-            "EAN_13",
-            "EAN_8",
-            "UPC_A",
-            "UPC_E",
-            "CODABAR",
-            "ITF"
-        ],
-        "supported_2d": [
-            "QR_CODE",
-            "DATA_MATRIX",
-            "PDF_417",
-            "AZTEC"
-        ]
+    "dataset": {
+        "name": "Dynamsoft synthetic barcode corpus",
+        "repository": "https://github.com/Dynamsoft/datasets-from-dynamsoft/tree/main/synthetic-benchmark",
+        "images": 8000,
+        "annotated_symbols": 11372,
+        "symbologies": 24,
+        "backgrounds": 36,
+        "note": "manifest.jsonl is the only source of images and ground truth"
     },
     "libraries": {
         "zxing_cpp": {
@@ -80,12 +31,17 @@
             "enabled": true,
             "options": {
                 "decode_symbologies": [
-                    "QR_CODE",
                     "CODE_128",
-                    "EAN_13",
                     "CODE_39",
+                    "CODE_93",
+                    "CODABAR",
+                    "EAN_13",
                     "EAN_8",
-                    "ITF"
+                    "GS1_128",
+                    "ITF",
+                    "QR_CODE",
+                    "UPC_A",
+                    "UPC_E"
                 ]
             }
         },
@@ -105,8 +61,8 @@
         "track_success_rate": true
     },
     "output": {
+        "dataset_directory": "dataset-by-format",
         "results_directory": "results/",
-        "test_images_directory": "test_data/",
         "report_filename": "benchmark_report.html",
         "detailed_results_filename": "detailed_results.json"
     }

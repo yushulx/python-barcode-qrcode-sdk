@@ -1,4 +1,5 @@
 import argparse
+import json
 import pyzbar.pyzbar as zbar
 from PIL import Image
 import zxingcpp
@@ -8,6 +9,8 @@ import os
 import data
 import cv2
 import numpy as np
+
+from src.matching import matched_payloads
 
 
 def zxing_decode(filename):
@@ -38,12 +41,35 @@ def dbr_decode(cvr_instance, filename):
     return dbr_results
 
 
+def load_cases(directory):
+    """Return (image path, expected texts) pairs from a corpus or a flat folder.
+
+    A directory holding ``manifest.jsonl`` is the Dynamsoft synthetic barcode
+    corpus: the manifest supplies every expected payload, so multi-symbol frames
+    and background-only controls are scored correctly. A plain folder still uses
+    the older convention where the file name holds the expected value.
+    """
+    manifest = os.path.join(directory, 'manifest.jsonl')
+    if os.path.isfile(manifest):
+        cases = []
+        with open(manifest, encoding='utf-8') as handle:
+            for line in handle:
+                sample = json.loads(line)
+                cases.append((os.path.join(directory, sample['relative_path']),
+                              [item['text'] for item in sample['ground_truth']],
+                              [item['format'] for item in sample['ground_truth']],
+                              sample['sample_id']))
+        return cases
+
+    files = [f for f in os.listdir(directory) if f.endswith('.jpg') or f.endswith('.png')]
+    return [(os.path.join(directory, f), [f.split('_')[0]], None, f) for f in files]
+
+
 def dataset(directory=None, cvr_instance=None):
     if directory != None:
         print(directory)
-        files = os.listdir(directory)
-        files = [f for f in files if f.endswith('.jpg') or f.endswith('.png')]
-        total_count = len(files)
+        cases = load_cases(directory)
+        total_count = len(cases)
         if total_count == 0:
             print('No image files')
             return
@@ -58,91 +84,55 @@ def dataset(directory=None, cvr_instance=None):
         dbr_count = 0
         zxing_count = 0
 
-        for filename in files:
-            file_path = os.path.join(directory, filename)
-            expected_result = filename.split('_')[0]
+        for file_path, expected_texts, expected_formats, case_id in cases:
+            expected_result = ' | '.join(text.strip() for text in expected_texts)
+            print('{}: {}'.format(case_id, expected_result))
 
-            r1 = ''
-            r2 = ''
-            r3 = ''
+            def verdict(detected):
+                matched = matched_payloads(expected_texts, expected_formats, detected)
+                status = 'OK' if matched == len(expected_texts) else 'MISS'
+                return '{} {}/{}'.format(status, matched, len(expected_texts))
 
             # ZBar
-            zbar_results = zbar_decode(file_path)
-            if zbar_results != None:
-                for zbar_result in zbar_results:
-                    zbar_text = zbar_result.data.decode("utf-8")
-                    r1 = zbar_text
-                    print('r1: {}'.format(zbar_text))
-                    if r1 == expected_result:
-                        zbar_count += 1
-                        break
-                    elif 'upca' in zbar_result.type.lower():
-                        if '0' + r1 == expected_result:
-                            zbar_count += 1
-                            r1 = expected_result
-                            break
-            else:
-                print('Fail to decode {}'.format(filename))
+            zbar_detected = [{'data': result.data.decode("utf-8"), 'type': result.type}
+                             for result in zbar_decode(file_path)]
+            r1 = verdict(zbar_detected)
+            if r1.startswith('OK'):
+                zbar_count += 1
 
             # DBR
+            r2 = 'no license'
             if cvr_instance != None:
-                dbr_results = dbr_decode(cvr_instance, file_path)
-
-                items = dbr_results.get_items()
-
-                if len(items) > 0:
-                    for item in items:
-                        r2 = item.get_text()
-                        print('r2: {}'.format(r2))
-                        if r2 == expected_result:
-                            dbr_count += 1
-                            break
-                        elif 'upc_a' in item.get_format_string().lower():
-                            if '0' + r2 == expected_result:
-                                dbr_count += 1
-                                r2 = expected_result
-                                break
-                else:
-                    print("DBR failed to decode {}".format(filename))
+                items = dbr_decode(cvr_instance, file_path).get_items()
+                r2 = verdict([{'data': item.get_text(), 'type': item.get_format_string()}
+                              for item in items])
+                if r2.startswith('OK'):
+                    dbr_count += 1
 
             # ZXing
-            print('ZXing decoding {}'.format(filename))
             zxing_results = zxing_decode(file_path)
-            if zxing_results != None:
-                for result in zxing_results:
-                    r3 = result.text
-                    if r3 == expected_result:
-                        zxing_count += 1
-                        print('r3: {}'.format(r3))
-                        break
-                    elif 'upca' in str(result.format).lower():
-                        if '0' + r3 == expected_result:
-                            zxing_count += 1
-                            r3 = expected_result
-                            break
-            else:
-                print('ZXing failed to decode {}'.format(filename))
+            r3 = verdict([{'data': result.text, 'type': result.format.name}
+                          for result in zxing_results])
+            if r3.startswith('OK'):
+                zxing_count += 1
 
             # Add results to .xlsx file
-            data.update_row(wb, index, filename, expected_result, r1, r2, r3)
+            data.update_row(wb, index, case_id, expected_result, r1, r2, r3)
             index += 1
 
-        r1 = 0
-        r2 = 0
-        r3 = 0
-
         zbar_rate = zbar_count * 100 / total_count
-        r1 = '{0:.2f}%'.format(zbar_rate)
         print('ZBar recognition rate: {0:.2f}%'.format(zbar_rate))
+        r1 = '{0:.2f}%'.format(zbar_rate)
 
+        r2 = ''
         if cvr_instance != None:
             dbr_rate = dbr_count * 100 / total_count
-            r2 = '{0:.2f}%'.format(dbr_rate)
             print('DBR recognition rate: {0:.2f}%'.format(dbr_rate))
+            r2 = '{0:.2f}%'.format(dbr_rate)
 
         zxing_rate = zxing_count * 100 / total_count
-        r3 = '{0:.2f}%'.format(zxing_rate)
         print('ZXing recognition rate: {0:.2f}%'.format(zxing_rate))
+        r3 = '{0:.2f}%'.format(zxing_rate)
 
         data.set_recognition_rate(wb, index, r1, r2, r3)
         # Save data to .xlsx file
@@ -153,17 +143,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-i", "--image", type=str,
                     help="path to input image")
-    ap.add_argument("-d", "--directory", type=str, default="existing_dataset",
-                    help="directory of image folder (default: existing_dataset)")
+    ap.add_argument("-d", "--dataset", type=str, default="existing_dataset",
+                    help="synthetic-benchmark/dataset-by-format, or a folder of images")
     args = vars(ap.parse_args())
 
     image = args["image"]
-    directory = args["directory"]
+    directory = args["dataset"]
     if image == None and directory == None:
         print('''
         Usage:
             python app.py -i <image_file>
-            python app.py -d <folder_directory>
+            python simple.py -d <dataset_folder>
         ''')
         return
 
@@ -175,6 +165,15 @@ def main():
         print("License initialization failed: ErrorCode:",
               error_code, ", ErrorString:", error_message)
     cvr_instance = CaptureVisionRouter()
+
+    # Widen the preset to BF_ALL so the quick report reads the same formats as
+    # run_benchmark.py.
+    template = EnumPresetTemplate.PT_READ_BARCODES.value
+    code, message, settings = cvr_instance.get_simplified_settings(template)
+    if settings is not None:
+        settings.barcode_settings.barcode_format_ids = EnumBarcodeFormat.BF_ALL
+        settings.barcode_settings.expected_barcodes_count = 0
+        cvr_instance.update_settings(template, settings)
 
     if image != None:
         img = cv2.imread(image)

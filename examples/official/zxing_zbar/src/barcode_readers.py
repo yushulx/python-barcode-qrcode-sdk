@@ -46,8 +46,20 @@ class ZXingCppReader(BarcodeReaderInterface):
             if image is None:
                 raise ValueError(f"Could not load image: {image_path}")
             
-            # ZXing-Cpp works with grayscale or RGB
-            results = self.reader.read_barcodes(image)
+            # Match the published benchmark protocol: every supported format,
+            # rotation, downscale and inverted images enabled, LocalAverage
+            # binarizer, plain text output.
+            results = self.reader.read_barcodes(
+                image,
+                try_rotate=True,
+                try_downscale=True,
+                try_invert=True,
+                text_mode=self.reader.TextMode.Plain,
+                binarizer=self.reader.Binarizer.LocalAverage,
+                is_pure=False,
+                ean_add_on_symbol=self.reader.EanAddOnSymbol.Read,
+                return_errors=False,
+            )
             
             detected_barcodes = []
             for result in results:
@@ -92,7 +104,12 @@ class PyZBarReader(BarcodeReaderInterface):
             return False
     
     def decode_barcodes(self, image_path: str) -> Tuple[List[Dict[str, Any]], float]:
-        """Decode barcodes using PyZBar."""
+        """Decode barcodes using PyZBar.
+
+        One call per image, like the other two readers: no extra binarization or
+        retry pass, so the number measures the library rather than a
+        preprocessing pipeline.
+        """
         import time
         start_time = time.perf_counter()
         
@@ -102,30 +119,9 @@ class PyZBarReader(BarcodeReaderInterface):
             if image is None:
                 raise ValueError(f"Could not load image: {image_path}")
             
-            # Try multiple preprocessing techniques for better detection
             detected_barcodes = []
-            
-            # Attempt 1: Original image
-            results = pyzbar.decode(image)
-            for result in results:
+            for result in pyzbar.decode(image):
                 detected_barcodes.append(self._format_result(result))
-            
-            # Attempt 2: Grayscale with histogram equalization (if no results)
-            if not detected_barcodes:
-                gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-                enhanced = cv2.equalizeHist(gray)
-                results = pyzbar.decode(enhanced)
-                for result in results:
-                    detected_barcodes.append(self._format_result(result))
-            
-            # Attempt 3: Try with adaptive thresholding (if still no results)
-            if not detected_barcodes:
-                gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-                adaptive = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
-                                                cv2.THRESH_BINARY, 11, 2)
-                results = pyzbar.decode(adaptive)
-                for result in results:
-                    detected_barcodes.append(self._format_result(result))
             
             # Remove duplicates (same data)
             seen = set()
@@ -170,12 +166,14 @@ class DynamsoftBarcodeReader(BarcodeReaderInterface):
         super().__init__("Dynamsoft", config)
         self.license = config.get('license', '')
         self.cvr_instance = None
+        self.template = None
 
     def initialize(self) -> bool:
         """Initialize Dynamsoft Barcode Reader (Capture Vision Router)."""
         try:
             from dynamsoft_barcode_reader_bundle import (
-                LicenseManager, CaptureVisionRouter, EnumErrorCode
+                LicenseManager, CaptureVisionRouter, EnumBarcodeFormat,
+                EnumErrorCode, EnumPresetTemplate
             )
 
             # Initialize license
@@ -186,6 +184,18 @@ class DynamsoftBarcodeReader(BarcodeReaderInterface):
 
             # Create CaptureVisionRouter instance
             self.cvr_instance = CaptureVisionRouter()
+
+            # Widen the preset to BF_ALL and let the reader find every symbol,
+            # matching the published benchmark settings.
+            template = EnumPresetTemplate.PT_READ_BARCODES.value
+            code, message, settings = self.cvr_instance.get_simplified_settings(template)
+            if settings is not None:
+                settings.barcode_settings.barcode_format_ids = EnumBarcodeFormat.BF_ALL
+                settings.barcode_settings.expected_barcodes_count = 0
+                settings.barcode_settings.max_threads_in_one_task = 1
+                self.cvr_instance.update_settings(template, settings)
+            self.template = template
+
             print(f"Dynamsoft Barcode Reader initialized successfully")
             return True
 
@@ -215,7 +225,7 @@ class DynamsoftBarcodeReader(BarcodeReaderInterface):
             
             # Capture barcodes
             result = self.cvr_instance.capture(
-                image, EnumPresetTemplate.PT_READ_BARCODES.value
+                image, getattr(self, "template", EnumPresetTemplate.PT_READ_BARCODES.value)
             )
             
             detected_barcodes = []

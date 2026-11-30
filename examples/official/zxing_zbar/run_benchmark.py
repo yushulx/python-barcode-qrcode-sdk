@@ -16,42 +16,17 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from src.benchmark_framework import BenchmarkFramework, TestCase
 from src.barcode_readers import create_reader
-from src.test_data_generator import TestDataGenerator
+from src.synthetic_dataset import default_dataset, load_test_cases, summarize
 from src.performance_analysis import PerformanceAnalyzer, ReportGenerator
 
 
-def load_test_cases_from_metadata(metadata_dir: str) -> list:
-    """Load test cases from metadata JSON files."""
-    test_cases = []
-    metadata_path = Path(metadata_dir)
-    
-    if not metadata_path.exists():
-        print(f"Warning: Metadata directory {metadata_dir} not found.")
-        return test_cases
-    
-    # Recursively find all JSON files
-    for json_file in metadata_path.rglob("*.json"):
-        try:
-            with open(json_file, 'r') as f:
-                metadata = json.load(f)
-            
-            # Extract test case information
-            test_case = TestCase(
-                test_id=metadata.get('test_id', ''),
-                image_path=metadata.get('image_path', ''),
-                expected_barcodes=metadata.get('barcode_data', []),
-                rotation_angle=metadata.get('rotation_angle', 0.0),
-                barcode_count=metadata.get('barcode_count', 1),
-                test_type=metadata.get('test_type', 'single'),
-                metadata=metadata
-            )
-            test_cases.append(test_case)
-            
-        except Exception as e:
-            print(f"Error loading metadata from {json_file}: {e}")
-            continue
-    
-    return test_cases
+def load_test_cases_from_dataset(dataset_dir: str, limit: int = 0, scenarios=None) -> list:
+    """Load test cases from the synthetic corpus manifest."""
+    try:
+        return load_test_cases(Path(dataset_dir), limit=limit, scenarios=scenarios)
+    except FileNotFoundError as error:
+        print(f"❌ {error}")
+        return []
 
 
 def setup_readers_from_config(config: dict) -> list:
@@ -79,10 +54,12 @@ def main():
     parser = argparse.ArgumentParser(description="Barcode Reader Benchmark Tool")
     parser.add_argument("--config", default="config/benchmark_config.json", 
                        help="Path to benchmark configuration file")
-    parser.add_argument("--generate-data", action="store_true",
-                       help="Generate test data before running benchmark")
-    parser.add_argument("--num-samples", type=int, default=50,
-                       help="Number of test samples to generate")
+    parser.add_argument("--dataset", default=None,
+                       help="Path to synthetic-benchmark/dataset-by-format (default: config value)")
+    parser.add_argument("--scenario", nargs="+", default=None,
+                       help="Only run these manifest scenarios, e.g. clean rotation")
+    parser.add_argument("--limit", type=int, default=0,
+                       help="Smoke-test prefix size; 0 runs the whole corpus")
     parser.add_argument("--libraries", nargs="+", 
                        help="Specific libraries to test (overrides config)")
     parser.add_argument("--output-dir", default="results",
@@ -108,25 +85,20 @@ def main():
     print("🚀 Starting Barcode Reader Benchmark")
     print("="*50)
     
-    # Step 1: Generate test data if requested
-    if args.generate_data:
-        print("📊 Generating test data...")
-        test_data_generator = TestDataGenerator("test_data")
-        test_data_generator.generate_test_dataset(args.num_samples)
-        print("✅ Test data generation completed")
-        print()
-    
-    # Step 2: Load test cases
-    print("📋 Loading test cases...")
-    test_cases = load_test_cases_from_metadata("test_data")
-    
+    # Step 1: Load the synthetic corpus manifest
+    dataset_dir = args.dataset or config.get("output", {}).get("dataset_directory") or str(default_dataset())
+    print(f"📋 Loading test cases from {dataset_dir}")
+    test_cases = load_test_cases_from_dataset(dataset_dir, args.limit, args.scenario)
+
     if not test_cases:
-        print("⚠️  No test cases found. Generating default test data...")
-        test_data_generator = TestDataGenerator("test_data")
-        test_data_generator.generate_test_dataset(args.num_samples)
-        test_cases = load_test_cases_from_metadata("test_data")
-    
-    print(f"✅ Loaded {len(test_cases)} test cases")
+        print("❌ No test cases loaded. Point --dataset at synthetic-benchmark/dataset-by-format.")
+        sys.exit(1)
+
+    corpus = summarize(test_cases)
+    print(f"✅ Loaded {corpus['images']:,} images with {corpus['symbols']:,} annotated symbols")
+    for bucket in ("single", "multiple", "angled", "challenging", "control"):
+        if corpus.get(bucket):
+            print(f"   {bucket:12s} {corpus[bucket]:,} images")
     print()
     
     # Step 3: Set up readers
@@ -222,28 +194,19 @@ def main():
         print(f"📁 All results saved to: {output_dir.absolute()}")
         print(f"📊 Main report: {report_path}")
         
-        # Step 9: Show strategic insights
+        # Step 9: Show the best reader per focus area
         print()
-        print("🎯 Key Competitive Advantages Identified:")
+        print("🎯 Best success rate by focus area:")
         print("-" * 40)
-        
-        if angled_performance.get('best_performing_library'):
-            best_angled = angled_performance['best_performing_library']
-            performance = angled_performance['libraries_performance'][best_angled]
-            print(f"• {best_angled} excels in angled barcode detection ({performance['success_rate']*100:.1f}% success rate)")
-        
-        if multiple_performance.get('best_performing_library'):
-            best_multiple = multiple_performance['best_performing_library']
-            performance = multiple_performance['libraries_performance'][best_multiple]
-            print(f"• {best_multiple} leads in multiple barcode processing ({performance['success_rate']*100:.1f}% success rate)")
 
-        if challenging_performance.get('best_performing_library'):
-            best_challenging = challenging_performance['best_performing_library']
-            performance = challenging_performance['libraries_performance'][best_challenging]
-            print(f"• {best_challenging} shows robustness under degradations ({performance['success_rate']*100:.1f}% success rate)")
-        
-        print("• Benchmark demonstrates superior performance in challenging scenarios")
-        print("• Results ready for marketing and competitive positioning")
+        for label, performance in (("angled", angled_performance),
+                                   ("multiple", multiple_performance),
+                                   ("challenging", challenging_performance)):
+            if performance.get('best_performing_library'):
+                best = performance['best_performing_library']
+                rate = performance['libraries_performance'][best]['success_rate']
+                print(f"• {label:12s} {best} ({rate*100:.1f}% success rate)")
+
         
     except KeyboardInterrupt:
         print("\n⏹️  Benchmark interrupted by user")
@@ -261,11 +224,8 @@ def main():
             pass
     
     print("\n🎉 Benchmark completed successfully!")
-    print("💡 Use the results to promote your leading capabilities in:")
-    print("   - Angled barcode recognition (various rotations)")
-    print("   - Multiple barcode detection and processing")
-    print("   - Robust decoding under challenging conditions (noise, blur, occlusion, perspective)")
-    print("   - Overall performance and success rate metrics")
+    print("   Open results/benchmark_report.html for the per-scenario tables,")
+    print("   and results/detailed_results.json for every decode record.")
 
 
 if __name__ == "__main__":

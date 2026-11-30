@@ -12,6 +12,11 @@ from typing import List, Dict, Any, Optional, Tuple
 from pathlib import Path
 import numpy as np
 
+try:
+    from .matching import matched_payloads
+except ImportError:  # imported as a top-level module
+    from matching import matched_payloads
+
 
 @dataclass
 class BenchmarkResult:
@@ -36,6 +41,7 @@ class TestCase:
     barcode_count: int
     test_type: str  # 'single', 'multiple', 'angled'
     metadata: Dict[str, Any] = None
+    expected_formats: Optional[List[str]] = None
 
 
 class BarcodeReaderInterface(ABC):
@@ -81,9 +87,6 @@ class PerformanceMonitor:
         except Exception as e:
             end_time = time.perf_counter()
             raise
-    
-    # Accuracy scoring removed - framework now focuses on detection time and success rate only
-        return 2 * (precision * recall) / (precision + recall)
 
 
 class BenchmarkFramework:
@@ -193,34 +196,17 @@ class BenchmarkFramework:
             
             end_time = time.perf_counter()
             
-            # Calculate metrics - success requires 100% detection (all expected barcodes found)
-            # Clean barcode data: strip whitespace
-            detected_texts = [(barcode.get('data', '').strip(), barcode.get('type', '').lower()) for barcode in detected_barcodes]
+            # Success requires every annotated payload, compared after the
+            # normalization in src/matching.py (UPC-A/EAN-13, UPC-E, GS1-128,
+            # Codabar and Code 39 guards).
             expected_texts = [text.strip() for text in test_case.expected_barcodes]
-            
-            # Match detected vs expected with flexible matching
-            # Some barcode types (CODE39, EAN) may have check digits or extra characters
-            # UPCA format may have leading '0' missing
-            matched_expected = set()
-            for expected in expected_texts:
-                for detected, barcode_type in detected_texts:
-                    # Exact match
-                    if detected == expected:
-                        matched_expected.add(expected)
-                        break
-                    # Detected starts with expected (handles check digits)
-                    elif detected.startswith(expected):
-                        matched_expected.add(expected)
-                        break
-                    # UPCA special case: detected value with leading '0' matches expected
-                    elif 'upca' in barcode_type or 'upc_a' in barcode_type or 'upc-a' in barcode_type:
-                        if '0' + detected == expected:
-                            matched_expected.add(expected)
-                            break
-            
-            true_positives = len(matched_expected)
-            # Success = all expected barcodes detected (no partial success)
-            success_flag = (len(expected_texts) > 0 and true_positives == len(expected_texts))
+            matched = matched_payloads(expected_texts, test_case.expected_formats, detected_barcodes)
+
+            # A background-only control image succeeds when nothing is returned.
+            if expected_texts:
+                success_flag = matched == len(expected_texts)
+            else:
+                success_flag = not detected_barcodes
             
             result = BenchmarkResult(
                 library_name=reader.name,
@@ -269,8 +255,14 @@ class BenchmarkFramework:
         """Save benchmark results to files."""
         Path(output_dir).mkdir(exist_ok=True)
         
-        # Save detailed results as JSON
-        results_dict = [asdict(result) for result in self.results]
+        # Save detailed results as JSON. The annotated ground truth is already
+        # in manifest.jsonl, so it is not repeated inside every result record.
+        results_dict = []
+        for result in self.results:
+            row = asdict(result)
+            if row.get("additional_metrics") and row["additional_metrics"].get("test_metadata"):
+                row["additional_metrics"]["test_metadata"].pop("ground_truth", None)
+            results_dict.append(row)
         with open(f"{output_dir}/detailed_results.json", 'w') as f:
             json.dump(results_dict, f, indent=2)
         
