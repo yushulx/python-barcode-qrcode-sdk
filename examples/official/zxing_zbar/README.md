@@ -8,7 +8,7 @@ on the [Dynamsoft synthetic barcode corpus](https://github.com/Dynamsoft/dataset
 Every reader is scored against the same `manifest.jsonl`, so an image counts as a success
 only when every annotated payload comes back.
 
-![Python barcode SDK benchmark](https://www.dynamsoft.com/codepool/img/2026/11/success_rate_comparison.png)
+![Python barcode SDK benchmark](https://www.dynamsoft.com/codepool/img/2026/11/python-barcode-benchmark-synthetic-results.png)
 
 ## Results
 
