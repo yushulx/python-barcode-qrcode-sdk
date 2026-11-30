@@ -95,7 +95,7 @@ Options:
 
 The run writes `results/detailed_results.json` (every decode, with timing),
 `results/summary_results.csv`, `results/benchmark_report.html` and `results/charts/`.
-On the full corpus expect 15–20 minutes, dominated by Dynamsoft.
+On the full corpus expect about 12 minutes, dominated by Dynamsoft.
 
 ### Interactive walkthrough (advanced.py)
 
