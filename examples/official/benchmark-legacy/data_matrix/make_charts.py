@@ -18,15 +18,26 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-ENGINES = ("Dynamsoft (default)", "libdmtx", "zxing-cpp")
-LABELS = ("Dynamsoft", "LibDMTX", "ZxingCPP")
+# The tuned Dynamsoft column comes first: it is the 100% result the article
+# is built around. Speed keeps only the stock configurations so the timing
+# comparison stays like-for-like.
+SERIES = (
+    ("Dynamsoft (tuned)", "Dynamsoft (tuned)", "#DD8452"),
+    ("Dynamsoft (default)", "Dynamsoft (default)", "#4C72B0"),
+    ("libdmtx", "LibDMTX", "#8C9BB5"),
+    ("zxing-cpp", "ZxingCPP", "#B0B0B0"),
+)
+SPEED_SERIES = (
+    ("Dynamsoft (default)", "Dynamsoft", "#4C72B0"),
+    ("libdmtx", "LibDMTX", "#8C9BB5"),
+    ("zxing-cpp", "ZxingCPP", "#B0B0B0"),
+)
 CATEGORIES = (
     ("synthetic", "Synthetic"),
     ("internet", "Internet"),
     ("industrial", "Industrial (DPM)"),
     ("hard_industrial", "Hard industrial"),
 )
-COLORS = ("#4C72B0", "#DD8452", "#55A868")
 plt.rcParams["svg.hashsalt"] = "datamatrix-benchmark"
 plt.rcParams["font.family"] = "DejaVu Sans"
 
@@ -60,21 +71,23 @@ def main() -> None:
     engines = summary["engines"]
 
     # 1. Overall reading rate
-    values = [engines[e]["overall"]["readingRate"] for e in ENGINES]
+    values = [engines[e]["overall"]["readingRate"] for e, _, _ in SERIES]
     fig, ax = plt.subplots(figsize=(9.41, 4))
-    bars = ax.bar(LABELS, values, color=COLORS[0], width=0.5)
+    bars = ax.bar([label for _, label, _ in SERIES], values,
+                  color=[color for _, _, color in SERIES], width=0.55)
     for bar, value in zip(bars, values):
         ax.text(bar.get_x() + bar.get_width() / 2, value + 2,
                 f"{value:.2f}%", ha="center", fontsize=11)
-    ax.set_ylim(0, 100)
+    ax.set_ylim(0, 110)
     ax.set_title("Reading Rate", fontsize=14)
     style(ax)
     save(fig, out / "reading_rate_barcodes.svg")
 
     # 2. Average time (log scale — libdmtx is orders of magnitude slower)
-    times = [engines[e]["overall"]["averageTime"] for e in ENGINES]
+    times = [engines[e]["overall"]["averageTime"] for e, _, _ in SPEED_SERIES]
     fig, ax = plt.subplots(figsize=(9.41, 4))
-    bars = ax.bar(LABELS, times, color=COLORS[0], width=0.5)
+    bars = ax.bar([label for _, label, _ in SPEED_SERIES], times,
+                  color=[color for _, _, color in SPEED_SERIES], width=0.5)
     ax.set_yscale("log")
     ax.set_ylim(1, max(times) * 2)
     for bar, value in zip(bars, times):
@@ -86,18 +99,18 @@ def main() -> None:
 
     # 3. Reading rate by category
     x = np.arange(len(CATEGORIES))
-    width = 0.26
+    width = 0.2
     fig, ax = plt.subplots(figsize=(9.41, 4.2))
-    for index, engine in enumerate(ENGINES):
+    for index, (engine, label, color) in enumerate(SERIES):
         values = [engines[engine]["categories"][key]["readingRate"]
                   for key, _ in CATEGORIES]
-        ax.bar(x + (index - 1) * width, values, width,
-               label=LABELS[index], color=COLORS[index])
+        ax.bar(x + (index - 1.5) * width, values, width,
+               label=label, color=color)
     ax.set_xticks(x)
     ax.set_xticklabels([label for _, label in CATEGORIES])
-    ax.set_ylim(0, 100)
+    ax.set_ylim(0, 105)
     ax.set_title("Reading Rate by Category", fontsize=14)
-    ax.legend(frameon=False, fontsize=11, ncol=3,
+    ax.legend(frameon=False, fontsize=10, ncol=4,
               loc="upper center", bbox_to_anchor=(0.5, -0.12))
     style(ax)
     save(fig, out / "reading_rate_by_category.svg")

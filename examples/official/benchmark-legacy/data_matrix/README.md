@@ -77,9 +77,10 @@ average time = mean decode-call wall time / image
 | **Total** | **112** | 95 (84.82%) | **96 (85.71%)** | 73 (65.18%) |
 
 The tuned Dynamsoft column is the only configuration that reaches 100%; on
-stock settings libdmtx edges Dynamsoft by one code. `common/benchmark_dynamsoft.py`
-can still run the Dynamsoft-only column, but the article's numbers come from
-this runner.
+stock settings libdmtx edges Dynamsoft by one code. The reading-rate and
+by-category charts plot both Dynamsoft configurations alongside the other two
+engines. `common/benchmark_dynamsoft.py` can still run the Dynamsoft-only
+column, but the article's numbers come from this runner.
 
 ## Reproducibility
 
