@@ -1,0 +1,60 @@
+{
+  "Dynamsoft": {
+    "version": "dynamsoft-barcode-reader-bundle 11.6.6000",
+    "settings": {
+      "template": "ReadBarcodes_Default",
+      "format": "BF_QR_CODE",
+      "tuning": "accuracy",
+      "details": {
+        "scale_down_threshold": 99999,
+        "localization_modes": [
+          2,
+          8,
+          4,
+          16,
+          512,
+          32,
+          128,
+          -1
+        ],
+        "grayscale_enhancement_modes": [
+          8,
+          2,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      }
+    }
+  },
+  "BoofCV": {
+    "version": "BoofCV 1.6.0",
+    "settings": {
+      "detector": "FactoryFiducial.qrcode(new ConfigQrCode(), GrayU8.class)",
+      "input": "GrayU8, full resolution"
+    }
+  },
+  "ZXing": {
+    "version": "3.2.0.post1",
+    "settings": {
+      "formats": "QRCode",
+      "try_rotate/try_downscale/try_invert/try_denoise": true,
+      "multiple_barcodes": true
+    }
+  },
+  "ZBar": {
+    "version": "pyzbar 0.1.9 / libzbar",
+    "settings": {
+      "symbols": "QRCODE only"
+    }
+  },
+  "OpenCV WeChat": {
+    "version": "opencv-contrib-python 5.1.0",
+    "settings": {
+      "wechat_qrcode_WeChatQRCode": "default, bundled detect/sr models"
+    }
+  }
+}

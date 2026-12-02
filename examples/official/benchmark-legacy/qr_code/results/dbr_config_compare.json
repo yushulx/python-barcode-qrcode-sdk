@@ -1,0 +1,304 @@
+{
+  "default": {
+    "template": "ReadBarcodes_Default",
+    "tuning": "default",
+    "totalAverageReadingRate": 80.61,
+    "effectiveTotalAverageReadingRate": 78.77,
+    "globalReadingRate": 73.46,
+    "effectiveGlobalReadingRate": 72.56,
+    "averageTime": 62.73,
+    "wallSeconds": 42.9,
+    "categories": {
+      "blurred": {
+        "readingRate": 63.08,
+        "effectiveReadingRate": 61.54,
+        "detected": 41,
+        "correct": 40,
+        "totalBarcodes": 65,
+        "averageTime": 78.7
+      },
+      "bright_spots": {
+        "readingRate": 39.18,
+        "effectiveReadingRate": 39.18,
+        "detected": 38,
+        "correct": 38,
+        "totalBarcodes": 97,
+        "averageTime": 97.49
+      },
+      "brightness": {
+        "readingRate": 80.0,
+        "effectiveReadingRate": 80.0,
+        "detected": 68,
+        "correct": 68,
+        "totalBarcodes": 85,
+        "averageTime": 78.67
+      },
+      "close": {
+        "readingRate": 92.5,
+        "effectiveReadingRate": 92.5,
+        "detected": 37,
+        "correct": 37,
+        "totalBarcodes": 40,
+        "averageTime": 80.14
+      },
+      "curved": {
+        "readingRate": 70.0,
+        "effectiveReadingRate": 68.33,
+        "detected": 42,
+        "correct": 41,
+        "totalBarcodes": 60,
+        "averageTime": 107.41
+      },
+      "damaged": {
+        "readingRate": 58.14,
+        "effectiveReadingRate": 55.81,
+        "detected": 25,
+        "correct": 24,
+        "totalBarcodes": 43,
+        "averageTime": 105.38
+      },
+      "glare": {
+        "readingRate": 83.02,
+        "effectiveReadingRate": 75.47,
+        "detected": 44,
+        "correct": 40,
+        "totalBarcodes": 53,
+        "averageTime": 65.16
+      },
+      "high_version": {
+        "readingRate": 97.3,
+        "effectiveReadingRate": 97.3,
+        "detected": 36,
+        "correct": 36,
+        "totalBarcodes": 37,
+        "averageTime": 57.22
+      },
+      "lots": {
+        "readingRate": 62.86,
+        "effectiveReadingRate": 62.86,
+        "detected": 264,
+        "correct": 264,
+        "totalBarcodes": 420,
+        "averageTime": 123.95
+      },
+      "monitor": {
+        "readingRate": 100.0,
+        "effectiveReadingRate": 100.0,
+        "detected": 17,
+        "correct": 17,
+        "totalBarcodes": 17,
+        "averageTime": 53.68
+      },
+      "nominal": {
+        "readingRate": 93.59,
+        "effectiveReadingRate": 92.31,
+        "detected": 73,
+        "correct": 72,
+        "totalBarcodes": 78,
+        "averageTime": 30.85
+      },
+      "noncompliant": {
+        "readingRate": 92.31,
+        "effectiveReadingRate": 92.31,
+        "detected": 24,
+        "correct": 24,
+        "totalBarcodes": 26,
+        "averageTime": 25.07
+      },
+      "pathological": {
+        "readingRate": 95.65,
+        "effectiveReadingRate": 95.65,
+        "detected": 22,
+        "correct": 22,
+        "totalBarcodes": 23,
+        "averageTime": 7.48
+      },
+      "perspective": {
+        "readingRate": 62.86,
+        "effectiveReadingRate": 62.86,
+        "detected": 22,
+        "correct": 22,
+        "totalBarcodes": 35,
+        "averageTime": 15.66
+      },
+      "rotations": {
+        "readingRate": 99.25,
+        "effectiveReadingRate": 99.25,
+        "detected": 132,
+        "correct": 132,
+        "totalBarcodes": 133,
+        "averageTime": 37.31
+      },
+      "shadows": {
+        "readingRate": 100.0,
+        "effectiveReadingRate": 85.0,
+        "detected": 20,
+        "correct": 17,
+        "totalBarcodes": 20,
+        "averageTime": 42.23
+      }
+    }
+  },
+  "default_tuned": {
+    "template": "ReadBarcodes_Default",
+    "tuning": {
+      "scale_down_threshold": 99999,
+      "localization_modes": [
+        2,
+        8,
+        4,
+        16,
+        512,
+        32,
+        128,
+        -1
+      ],
+      "grayscale_enhancement_modes": [
+        8,
+        2,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    },
+    "totalAverageReadingRate": 84.75,
+    "effectiveTotalAverageReadingRate": 82.91,
+    "globalReadingRate": 87.34,
+    "effectiveGlobalReadingRate": 86.44,
+    "averageTime": 121.36,
+    "wallSeconds": 75.1,
+    "categories": {
+      "blurred": {
+        "readingRate": 67.69,
+        "effectiveReadingRate": 66.15,
+        "detected": 44,
+        "correct": 43,
+        "totalBarcodes": 65,
+        "averageTime": 181.1
+      },
+      "bright_spots": {
+        "readingRate": 41.24,
+        "effectiveReadingRate": 41.24,
+        "detected": 40,
+        "correct": 40,
+        "totalBarcodes": 97,
+        "averageTime": 229.46
+      },
+      "brightness": {
+        "readingRate": 81.18,
+        "effectiveReadingRate": 81.18,
+        "detected": 69,
+        "correct": 69,
+        "totalBarcodes": 85,
+        "averageTime": 116.69
+      },
+      "close": {
+        "readingRate": 95.0,
+        "effectiveReadingRate": 95.0,
+        "detected": 38,
+        "correct": 38,
+        "totalBarcodes": 40,
+        "averageTime": 192.95
+      },
+      "curved": {
+        "readingRate": 75.0,
+        "effectiveReadingRate": 73.33,
+        "detected": 45,
+        "correct": 44,
+        "totalBarcodes": 60,
+        "averageTime": 206.95
+      },
+      "damaged": {
+        "readingRate": 60.47,
+        "effectiveReadingRate": 58.14,
+        "detected": 26,
+        "correct": 25,
+        "totalBarcodes": 43,
+        "averageTime": 218.16
+      },
+      "glare": {
+        "readingRate": 84.91,
+        "effectiveReadingRate": 77.36,
+        "detected": 45,
+        "correct": 41,
+        "totalBarcodes": 53,
+        "averageTime": 126.19
+      },
+      "high_version": {
+        "readingRate": 97.3,
+        "effectiveReadingRate": 97.3,
+        "detected": 36,
+        "correct": 36,
+        "totalBarcodes": 37,
+        "averageTime": 75.4
+      },
+      "lots": {
+        "readingRate": 100.0,
+        "effectiveReadingRate": 100.0,
+        "detected": 420,
+        "correct": 420,
+        "totalBarcodes": 420,
+        "averageTime": 175.63
+      },
+      "monitor": {
+        "readingRate": 100.0,
+        "effectiveReadingRate": 100.0,
+        "detected": 17,
+        "correct": 17,
+        "totalBarcodes": 17,
+        "averageTime": 120.87
+      },
+      "nominal": {
+        "readingRate": 93.59,
+        "effectiveReadingRate": 92.31,
+        "detected": 73,
+        "correct": 72,
+        "totalBarcodes": 78,
+        "averageTime": 50.78
+      },
+      "noncompliant": {
+        "readingRate": 96.15,
+        "effectiveReadingRate": 96.15,
+        "detected": 25,
+        "correct": 25,
+        "totalBarcodes": 26,
+        "averageTime": 26.32
+      },
+      "pathological": {
+        "readingRate": 95.65,
+        "effectiveReadingRate": 95.65,
+        "detected": 22,
+        "correct": 22,
+        "totalBarcodes": 23,
+        "averageTime": 11.02
+      },
+      "perspective": {
+        "readingRate": 68.57,
+        "effectiveReadingRate": 68.57,
+        "detected": 24,
+        "correct": 24,
+        "totalBarcodes": 35,
+        "averageTime": 39.97
+      },
+      "rotations": {
+        "readingRate": 99.25,
+        "effectiveReadingRate": 99.25,
+        "detected": 132,
+        "correct": 132,
+        "totalBarcodes": 133,
+        "averageTime": 42.81
+      },
+      "shadows": {
+        "readingRate": 100.0,
+        "effectiveReadingRate": 85.0,
+        "detected": 20,
+        "correct": 17,
+        "totalBarcodes": 20,
+        "averageTime": 58.05
+      }
+    }
+  }
+}

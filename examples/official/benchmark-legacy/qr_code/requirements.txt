@@ -1,0 +1,9 @@
+# QR Code benchmark -- 2026 re-run, all five engines.
+# Install into a dedicated venv; opencv-contrib-python must replace opencv-python
+# (both ship cv2) and is required for cv2.wechat_qrcode_WeChatQRCode.
+dynamsoft-barcode-reader-bundle==11.6.6000
+opencv-contrib-python==5.1.0.95
+pyzbar==0.1.9
+zxing-cpp==3.2.0.post1
+pillow>=11
+numpy>=2

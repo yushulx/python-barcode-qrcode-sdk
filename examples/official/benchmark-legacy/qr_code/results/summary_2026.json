@@ -1,0 +1,1253 @@
+{
+  "generated_at": "2026-12-02T01:23:00+00:00",
+  "dataset": {
+    "project": "QRCode",
+    "images": 536,
+    "ground_truth_codes": 1232,
+    "categories": [
+      "blurred",
+      "bright_spots",
+      "brightness",
+      "close",
+      "curved",
+      "damaged",
+      "glare",
+      "high_version",
+      "lots",
+      "monitor",
+      "nominal",
+      "noncompliant",
+      "pathological",
+      "perspective",
+      "rotations",
+      "shadows"
+    ]
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel"
+  },
+  "metric": {
+    "readingRate": "returned results / ground-truth codes (published metric)",
+    "effectiveReadingRate": "results overlapping a ground-truth quadrilateral > 0.20 / ground-truth codes",
+    "totalAverageReadingRate": "unweighted mean of the 16 category reading rates",
+    "averageTime": "mean decode-call wall time in ms/image; no file I/O"
+  },
+  "engines": {
+    "Dynamsoft": {
+      "version": "dynamsoft-barcode-reader-bundle 11.6.6000",
+      "settings": {
+        "template": "ReadBarcodes_Default",
+        "format": "BF_QR_CODE",
+        "tuning": "accuracy",
+        "details": {
+          "scale_down_threshold": 99999,
+          "localization_modes": [
+            2,
+            8,
+            4,
+            16,
+            512,
+            32,
+            128,
+            -1
+          ],
+          "grayscale_enhancement_modes": [
+            8,
+            2,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "overall": {
+        "accuracy": 86.44,
+        "precision": 100.0,
+        "totalBarcodes": 1232,
+        "correct": 1065,
+        "misdetected": 0,
+        "detected": 1076,
+        "detectedFilesRate": 88.81,
+        "averageTime": 146.75,
+        "readingRate": 87.34,
+        "effectiveReadingRate": 86.44,
+        "totalAverageReadingRate": 84.75
+      },
+      "categories": {
+        "blurred": {
+          "accuracy": 66.15,
+          "precision": 100.0,
+          "totalBarcodes": 65,
+          "correct": 43,
+          "misdetected": 0,
+          "detected": 44,
+          "detectedFilesRate": 84.44,
+          "averageTime": 210.77,
+          "readingRate": 67.69,
+          "effectiveReadingRate": 66.15
+        },
+        "bright_spots": {
+          "accuracy": 41.24,
+          "precision": 100.0,
+          "totalBarcodes": 97,
+          "correct": 40,
+          "misdetected": 0,
+          "detected": 40,
+          "detectedFilesRate": 78.12,
+          "averageTime": 282.22,
+          "readingRate": 41.24,
+          "effectiveReadingRate": 41.24
+        },
+        "brightness": {
+          "accuracy": 81.18,
+          "precision": 100.0,
+          "totalBarcodes": 85,
+          "correct": 69,
+          "misdetected": 0,
+          "detected": 69,
+          "detectedFilesRate": 96.43,
+          "averageTime": 135.82,
+          "readingRate": 81.18,
+          "effectiveReadingRate": 81.18
+        },
+        "close": {
+          "accuracy": 95.0,
+          "precision": 100.0,
+          "totalBarcodes": 40,
+          "correct": 38,
+          "misdetected": 0,
+          "detected": 38,
+          "detectedFilesRate": 95.0,
+          "averageTime": 248.95,
+          "readingRate": 95.0,
+          "effectiveReadingRate": 95.0
+        },
+        "curved": {
+          "accuracy": 73.33,
+          "precision": 100.0,
+          "totalBarcodes": 60,
+          "correct": 44,
+          "misdetected": 0,
+          "detected": 45,
+          "detectedFilesRate": 84.0,
+          "averageTime": 272.76,
+          "readingRate": 75.0,
+          "effectiveReadingRate": 73.33
+        },
+        "damaged": {
+          "accuracy": 58.14,
+          "precision": 100.0,
+          "totalBarcodes": 43,
+          "correct": 25,
+          "misdetected": 0,
+          "detected": 26,
+          "detectedFilesRate": 62.16,
+          "averageTime": 296.32,
+          "readingRate": 60.47,
+          "effectiveReadingRate": 58.14
+        },
+        "glare": {
+          "accuracy": 77.36,
+          "precision": 100.0,
+          "totalBarcodes": 53,
+          "correct": 41,
+          "misdetected": 0,
+          "detected": 45,
+          "detectedFilesRate": 86.0,
+          "averageTime": 160.02,
+          "readingRate": 84.91,
+          "effectiveReadingRate": 77.36
+        },
+        "high_version": {
+          "accuracy": 97.3,
+          "precision": 100.0,
+          "totalBarcodes": 37,
+          "correct": 36,
+          "misdetected": 0,
+          "detected": 36,
+          "detectedFilesRate": 100.0,
+          "averageTime": 79.24,
+          "readingRate": 97.3,
+          "effectiveReadingRate": 97.3
+        },
+        "lots": {
+          "accuracy": 100.0,
+          "precision": 100.0,
+          "totalBarcodes": 420,
+          "correct": 420,
+          "misdetected": 0,
+          "detected": 420,
+          "detectedFilesRate": 100.0,
+          "averageTime": 172.71,
+          "readingRate": 100.0,
+          "effectiveReadingRate": 100.0
+        },
+        "monitor": {
+          "accuracy": 100.0,
+          "precision": 100.0,
+          "totalBarcodes": 17,
+          "correct": 17,
+          "misdetected": 0,
+          "detected": 17,
+          "detectedFilesRate": 100.0,
+          "averageTime": 119.7,
+          "readingRate": 100.0,
+          "effectiveReadingRate": 100.0
+        },
+        "nominal": {
+          "accuracy": 92.31,
+          "precision": 100.0,
+          "totalBarcodes": 78,
+          "correct": 72,
+          "misdetected": 0,
+          "detected": 73,
+          "detectedFilesRate": 96.92,
+          "averageTime": 49.3,
+          "readingRate": 93.59,
+          "effectiveReadingRate": 92.31
+        },
+        "noncompliant": {
+          "accuracy": 96.15,
+          "precision": 100.0,
+          "totalBarcodes": 26,
+          "correct": 25,
+          "misdetected": 0,
+          "detected": 25,
+          "detectedFilesRate": 100.0,
+          "averageTime": 26.15,
+          "readingRate": 96.15,
+          "effectiveReadingRate": 96.15
+        },
+        "pathological": {
+          "accuracy": 95.65,
+          "precision": 100.0,
+          "totalBarcodes": 23,
+          "correct": 22,
+          "misdetected": 0,
+          "detected": 22,
+          "detectedFilesRate": 95.65,
+          "averageTime": 11.4,
+          "readingRate": 95.65,
+          "effectiveReadingRate": 95.65
+        },
+        "perspective": {
+          "accuracy": 68.57,
+          "precision": 100.0,
+          "totalBarcodes": 35,
+          "correct": 24,
+          "misdetected": 0,
+          "detected": 24,
+          "detectedFilesRate": 68.57,
+          "averageTime": 38.08,
+          "readingRate": 68.57,
+          "effectiveReadingRate": 68.57
+        },
+        "rotations": {
+          "accuracy": 99.25,
+          "precision": 100.0,
+          "totalBarcodes": 133,
+          "correct": 132,
+          "misdetected": 0,
+          "detected": 132,
+          "detectedFilesRate": 100.0,
+          "averageTime": 43.09,
+          "readingRate": 99.25,
+          "effectiveReadingRate": 99.25
+        },
+        "shadows": {
+          "accuracy": 85.0,
+          "precision": 100.0,
+          "totalBarcodes": 20,
+          "correct": 17,
+          "misdetected": 0,
+          "detected": 20,
+          "detectedFilesRate": 100.0,
+          "averageTime": 57.67,
+          "readingRate": 100.0,
+          "effectiveReadingRate": 85.0
+        }
+      }
+    },
+    "BoofCV": {
+      "version": "BoofCV 1.6.0",
+      "settings": {
+        "detector": "FactoryFiducial.qrcode(new ConfigQrCode(), GrayU8.class)",
+        "input": "GrayU8, full resolution"
+      },
+      "overall": {
+        "accuracy": 74.59,
+        "precision": 100.0,
+        "totalBarcodes": 1232,
+        "correct": 919,
+        "misdetected": 0,
+        "detected": 919,
+        "detectedFilesRate": 65.3,
+        "averageTime": 17.29,
+        "readingRate": 74.59,
+        "effectiveReadingRate": 74.59,
+        "totalAverageReadingRate": 60.69
+      },
+      "categories": {
+        "blurred": {
+          "accuracy": 38.46,
+          "precision": 100.0,
+          "totalBarcodes": 65,
+          "correct": 25,
+          "misdetected": 0,
+          "detected": 25,
+          "detectedFilesRate": 48.89,
+          "averageTime": 20.68,
+          "readingRate": 38.46,
+          "effectiveReadingRate": 38.46
+        },
+        "bright_spots": {
+          "accuracy": 27.84,
+          "precision": 100.0,
+          "totalBarcodes": 97,
+          "correct": 27,
+          "misdetected": 0,
+          "detected": 27,
+          "detectedFilesRate": 46.88,
+          "averageTime": 47.13,
+          "readingRate": 27.84,
+          "effectiveReadingRate": 27.84
+        },
+        "brightness": {
+          "accuracy": 78.82,
+          "precision": 100.0,
+          "totalBarcodes": 85,
+          "correct": 67,
+          "misdetected": 0,
+          "detected": 67,
+          "detectedFilesRate": 92.86,
+          "averageTime": 38.94,
+          "readingRate": 78.82,
+          "effectiveReadingRate": 78.82
+        },
+        "close": {
+          "accuracy": 100.0,
+          "precision": 100.0,
+          "totalBarcodes": 40,
+          "correct": 40,
+          "misdetected": 0,
+          "detected": 40,
+          "detectedFilesRate": 100.0,
+          "averageTime": 22.97,
+          "readingRate": 100.0,
+          "effectiveReadingRate": 100.0
+        },
+        "curved": {
+          "accuracy": 56.67,
+          "precision": 100.0,
+          "totalBarcodes": 60,
+          "correct": 34,
+          "misdetected": 0,
+          "detected": 34,
+          "detectedFilesRate": 68.0,
+          "averageTime": 17.74,
+          "readingRate": 56.67,
+          "effectiveReadingRate": 56.67
+        },
+        "damaged": {
+          "accuracy": 16.28,
+          "precision": 100.0,
+          "totalBarcodes": 43,
+          "correct": 7,
+          "misdetected": 0,
+          "detected": 7,
+          "detectedFilesRate": 18.92,
+          "averageTime": 6.97,
+          "readingRate": 16.28,
+          "effectiveReadingRate": 16.28
+        },
+        "glare": {
+          "accuracy": 32.08,
+          "precision": 100.0,
+          "totalBarcodes": 53,
+          "correct": 17,
+          "misdetected": 0,
+          "detected": 17,
+          "detectedFilesRate": 32.0,
+          "averageTime": 10.38,
+          "readingRate": 32.08,
+          "effectiveReadingRate": 32.08
+        },
+        "high_version": {
+          "accuracy": 40.54,
+          "precision": 100.0,
+          "totalBarcodes": 37,
+          "correct": 15,
+          "misdetected": 0,
+          "detected": 15,
+          "detectedFilesRate": 45.45,
+          "averageTime": 12.99,
+          "readingRate": 40.54,
+          "effectiveReadingRate": 40.54
+        },
+        "lots": {
+          "accuracy": 99.76,
+          "precision": 100.0,
+          "totalBarcodes": 420,
+          "correct": 419,
+          "misdetected": 0,
+          "detected": 419,
+          "detectedFilesRate": 100.0,
+          "averageTime": 147.98,
+          "readingRate": 99.76,
+          "effectiveReadingRate": 99.76
+        },
+        "monitor": {
+          "accuracy": 82.35,
+          "precision": 100.0,
+          "totalBarcodes": 17,
+          "correct": 14,
+          "misdetected": 0,
+          "detected": 14,
+          "detectedFilesRate": 82.35,
+          "averageTime": 28.71,
+          "readingRate": 82.35,
+          "effectiveReadingRate": 82.35
+        },
+        "nominal": {
+          "accuracy": 89.74,
+          "precision": 100.0,
+          "totalBarcodes": 78,
+          "correct": 70,
+          "misdetected": 0,
+          "detected": 70,
+          "detectedFilesRate": 92.31,
+          "averageTime": 7.11,
+          "readingRate": 89.74,
+          "effectiveReadingRate": 89.74
+        },
+        "noncompliant": {
+          "accuracy": 3.85,
+          "precision": 100.0,
+          "totalBarcodes": 26,
+          "correct": 1,
+          "misdetected": 0,
+          "detected": 1,
+          "detectedFilesRate": 6.25,
+          "averageTime": 4.96,
+          "readingRate": 3.85,
+          "effectiveReadingRate": 3.85
+        },
+        "pathological": {
+          "accuracy": 43.48,
+          "precision": 100.0,
+          "totalBarcodes": 23,
+          "correct": 10,
+          "misdetected": 0,
+          "detected": 10,
+          "detectedFilesRate": 43.48,
+          "averageTime": 0.67,
+          "readingRate": 43.48,
+          "effectiveReadingRate": 43.48
+        },
+        "perspective": {
+          "accuracy": 80.0,
+          "precision": 100.0,
+          "totalBarcodes": 35,
+          "correct": 28,
+          "misdetected": 0,
+          "detected": 28,
+          "detectedFilesRate": 80.0,
+          "averageTime": 1.94,
+          "readingRate": 80.0,
+          "effectiveReadingRate": 80.0
+        },
+        "rotations": {
+          "accuracy": 96.24,
+          "precision": 100.0,
+          "totalBarcodes": 133,
+          "correct": 128,
+          "misdetected": 0,
+          "detected": 128,
+          "detectedFilesRate": 100.0,
+          "averageTime": 8.44,
+          "readingRate": 96.24,
+          "effectiveReadingRate": 96.24
+        },
+        "shadows": {
+          "accuracy": 85.0,
+          "precision": 100.0,
+          "totalBarcodes": 20,
+          "correct": 17,
+          "misdetected": 0,
+          "detected": 17,
+          "detectedFilesRate": 78.57,
+          "averageTime": 14.8,
+          "readingRate": 85.0,
+          "effectiveReadingRate": 85.0
+        }
+      }
+    },
+    "ZXing": {
+      "version": "3.2.0.post1",
+      "settings": {
+        "formats": "QRCode",
+        "try_rotate/try_downscale/try_invert/try_denoise": true,
+        "multiple_barcodes": true
+      },
+      "overall": {
+        "accuracy": 80.76,
+        "precision": 100.0,
+        "totalBarcodes": 1232,
+        "correct": 995,
+        "misdetected": 0,
+        "detected": 1001,
+        "detectedFilesRate": 75.93,
+        "averageTime": 31.38,
+        "readingRate": 81.25,
+        "effectiveReadingRate": 80.76,
+        "totalAverageReadingRate": 74.13
+      },
+      "categories": {
+        "blurred": {
+          "accuracy": 55.38,
+          "precision": 100.0,
+          "totalBarcodes": 65,
+          "correct": 36,
+          "misdetected": 0,
+          "detected": 37,
+          "detectedFilesRate": 73.33,
+          "averageTime": 35.99,
+          "readingRate": 56.92,
+          "effectiveReadingRate": 55.38
+        },
+        "bright_spots": {
+          "accuracy": 27.84,
+          "precision": 100.0,
+          "totalBarcodes": 97,
+          "correct": 27,
+          "misdetected": 0,
+          "detected": 27,
+          "detectedFilesRate": 40.62,
+          "averageTime": 62.75,
+          "readingRate": 27.84,
+          "effectiveReadingRate": 27.84
+        },
+        "brightness": {
+          "accuracy": 80.0,
+          "precision": 100.0,
+          "totalBarcodes": 85,
+          "correct": 68,
+          "misdetected": 0,
+          "detected": 68,
+          "detectedFilesRate": 96.43,
+          "averageTime": 63.64,
+          "readingRate": 80.0,
+          "effectiveReadingRate": 80.0
+        },
+        "close": {
+          "accuracy": 92.5,
+          "precision": 100.0,
+          "totalBarcodes": 40,
+          "correct": 37,
+          "misdetected": 0,
+          "detected": 37,
+          "detectedFilesRate": 92.5,
+          "averageTime": 60.98,
+          "readingRate": 92.5,
+          "effectiveReadingRate": 92.5
+        },
+        "curved": {
+          "accuracy": 61.67,
+          "precision": 100.0,
+          "totalBarcodes": 60,
+          "correct": 37,
+          "misdetected": 0,
+          "detected": 37,
+          "detectedFilesRate": 72.0,
+          "averageTime": 35.46,
+          "readingRate": 61.67,
+          "effectiveReadingRate": 61.67
+        },
+        "damaged": {
+          "accuracy": 30.23,
+          "precision": 100.0,
+          "totalBarcodes": 43,
+          "correct": 13,
+          "misdetected": 0,
+          "detected": 14,
+          "detectedFilesRate": 29.73,
+          "averageTime": 17.47,
+          "readingRate": 32.56,
+          "effectiveReadingRate": 30.23
+        },
+        "glare": {
+          "accuracy": 54.72,
+          "precision": 100.0,
+          "totalBarcodes": 53,
+          "correct": 29,
+          "misdetected": 0,
+          "detected": 29,
+          "detectedFilesRate": 56.0,
+          "averageTime": 26.27,
+          "readingRate": 54.72,
+          "effectiveReadingRate": 54.72
+        },
+        "high_version": {
+          "accuracy": 97.3,
+          "precision": 100.0,
+          "totalBarcodes": 37,
+          "correct": 36,
+          "misdetected": 0,
+          "detected": 36,
+          "detectedFilesRate": 100.0,
+          "averageTime": 20.16,
+          "readingRate": 97.3,
+          "effectiveReadingRate": 97.3
+        },
+        "lots": {
+          "accuracy": 100.0,
+          "precision": 100.0,
+          "totalBarcodes": 420,
+          "correct": 420,
+          "misdetected": 0,
+          "detected": 420,
+          "detectedFilesRate": 100.0,
+          "averageTime": 110.14,
+          "readingRate": 100.0,
+          "effectiveReadingRate": 100.0
+        },
+        "monitor": {
+          "accuracy": 100.0,
+          "precision": 100.0,
+          "totalBarcodes": 17,
+          "correct": 17,
+          "misdetected": 0,
+          "detected": 17,
+          "detectedFilesRate": 100.0,
+          "averageTime": 47.28,
+          "readingRate": 100.0,
+          "effectiveReadingRate": 100.0
+        },
+        "nominal": {
+          "accuracy": 92.31,
+          "precision": 100.0,
+          "totalBarcodes": 78,
+          "correct": 72,
+          "misdetected": 0,
+          "detected": 73,
+          "detectedFilesRate": 96.92,
+          "averageTime": 18.69,
+          "readingRate": 93.59,
+          "effectiveReadingRate": 92.31
+        },
+        "noncompliant": {
+          "accuracy": 88.46,
+          "precision": 100.0,
+          "totalBarcodes": 26,
+          "correct": 23,
+          "misdetected": 0,
+          "detected": 23,
+          "detectedFilesRate": 81.25,
+          "averageTime": 9.94,
+          "readingRate": 88.46,
+          "effectiveReadingRate": 88.46
+        },
+        "pathological": {
+          "accuracy": 43.48,
+          "precision": 100.0,
+          "totalBarcodes": 23,
+          "correct": 10,
+          "misdetected": 0,
+          "detected": 10,
+          "detectedFilesRate": 43.48,
+          "averageTime": 0.67,
+          "readingRate": 43.48,
+          "effectiveReadingRate": 43.48
+        },
+        "perspective": {
+          "accuracy": 62.86,
+          "precision": 100.0,
+          "totalBarcodes": 35,
+          "correct": 22,
+          "misdetected": 0,
+          "detected": 22,
+          "detectedFilesRate": 62.86,
+          "averageTime": 5.04,
+          "readingRate": 62.86,
+          "effectiveReadingRate": 62.86
+        },
+        "rotations": {
+          "accuracy": 99.25,
+          "precision": 100.0,
+          "totalBarcodes": 133,
+          "correct": 132,
+          "misdetected": 0,
+          "detected": 132,
+          "detectedFilesRate": 100.0,
+          "averageTime": 22.91,
+          "readingRate": 99.25,
+          "effectiveReadingRate": 99.25
+        },
+        "shadows": {
+          "accuracy": 80.0,
+          "precision": 100.0,
+          "totalBarcodes": 20,
+          "correct": 16,
+          "misdetected": 0,
+          "detected": 19,
+          "detectedFilesRate": 92.86,
+          "averageTime": 30.51,
+          "readingRate": 95.0,
+          "effectiveReadingRate": 80.0
+        }
+      }
+    },
+    "ZBar": {
+      "version": "pyzbar 0.1.9 / libzbar",
+      "settings": {
+        "symbols": "QRCODE only"
+      },
+      "overall": {
+        "accuracy": 32.87,
+        "precision": 100.0,
+        "totalBarcodes": 1232,
+        "correct": 405,
+        "misdetected": 0,
+        "detected": 405,
+        "detectedFilesRate": 45.9,
+        "averageTime": 102.08,
+        "readingRate": 32.87,
+        "effectiveReadingRate": 32.87,
+        "totalAverageReadingRate": 38.95
+      },
+      "categories": {
+        "blurred": {
+          "accuracy": 35.38,
+          "precision": 100.0,
+          "totalBarcodes": 65,
+          "correct": 23,
+          "misdetected": 0,
+          "detected": 23,
+          "detectedFilesRate": 44.44,
+          "averageTime": 104.21,
+          "readingRate": 35.38,
+          "effectiveReadingRate": 35.38
+        },
+        "bright_spots": {
+          "accuracy": 19.59,
+          "precision": 100.0,
+          "totalBarcodes": 97,
+          "correct": 19,
+          "misdetected": 0,
+          "detected": 19,
+          "detectedFilesRate": 43.75,
+          "averageTime": 181.29,
+          "readingRate": 19.59,
+          "effectiveReadingRate": 19.59
+        },
+        "brightness": {
+          "accuracy": 50.59,
+          "precision": 100.0,
+          "totalBarcodes": 85,
+          "correct": 43,
+          "misdetected": 0,
+          "detected": 43,
+          "detectedFilesRate": 64.29,
+          "averageTime": 198.16,
+          "readingRate": 50.59,
+          "effectiveReadingRate": 50.59
+        },
+        "close": {
+          "accuracy": 12.5,
+          "precision": 100.0,
+          "totalBarcodes": 40,
+          "correct": 5,
+          "misdetected": 0,
+          "detected": 5,
+          "detectedFilesRate": 12.5,
+          "averageTime": 182.29,
+          "readingRate": 12.5,
+          "effectiveReadingRate": 12.5
+        },
+        "curved": {
+          "accuracy": 35.0,
+          "precision": 100.0,
+          "totalBarcodes": 60,
+          "correct": 21,
+          "misdetected": 0,
+          "detected": 21,
+          "detectedFilesRate": 42.0,
+          "averageTime": 112.28,
+          "readingRate": 35.0,
+          "effectiveReadingRate": 35.0
+        },
+        "damaged": {
+          "accuracy": 25.58,
+          "precision": 100.0,
+          "totalBarcodes": 43,
+          "correct": 11,
+          "misdetected": 0,
+          "detected": 11,
+          "detectedFilesRate": 21.62,
+          "averageTime": 48.77,
+          "readingRate": 25.58,
+          "effectiveReadingRate": 25.58
+        },
+        "glare": {
+          "accuracy": 35.85,
+          "precision": 100.0,
+          "totalBarcodes": 53,
+          "correct": 19,
+          "misdetected": 0,
+          "detected": 19,
+          "detectedFilesRate": 38.0,
+          "averageTime": 80.39,
+          "readingRate": 35.85,
+          "effectiveReadingRate": 35.85
+        },
+        "high_version": {
+          "accuracy": 27.03,
+          "precision": 100.0,
+          "totalBarcodes": 37,
+          "correct": 10,
+          "misdetected": 0,
+          "detected": 10,
+          "detectedFilesRate": 21.21,
+          "averageTime": 68.63,
+          "readingRate": 27.03,
+          "effectiveReadingRate": 27.03
+        },
+        "lots": {
+          "accuracy": 18.1,
+          "precision": 100.0,
+          "totalBarcodes": 420,
+          "correct": 76,
+          "misdetected": 0,
+          "detected": 76,
+          "detectedFilesRate": 100.0,
+          "averageTime": 840.74,
+          "readingRate": 18.1,
+          "effectiveReadingRate": 18.1
+        },
+        "monitor": {
+          "accuracy": 0.0,
+          "precision": 100.0,
+          "totalBarcodes": 17,
+          "correct": 0,
+          "misdetected": 0,
+          "detected": 0,
+          "detectedFilesRate": 0.0,
+          "averageTime": 144.06,
+          "readingRate": 0.0,
+          "effectiveReadingRate": 0.0
+        },
+        "nominal": {
+          "accuracy": 66.67,
+          "precision": 100.0,
+          "totalBarcodes": 78,
+          "correct": 52,
+          "misdetected": 0,
+          "detected": 52,
+          "detectedFilesRate": 73.85,
+          "averageTime": 61.63,
+          "readingRate": 66.67,
+          "effectiveReadingRate": 66.67
+        },
+        "noncompliant": {
+          "accuracy": 50.0,
+          "precision": 100.0,
+          "totalBarcodes": 26,
+          "correct": 13,
+          "misdetected": 0,
+          "detected": 13,
+          "detectedFilesRate": 62.5,
+          "averageTime": 28.78,
+          "readingRate": 50.0,
+          "effectiveReadingRate": 50.0
+        },
+        "pathological": {
+          "accuracy": 65.22,
+          "precision": 100.0,
+          "totalBarcodes": 23,
+          "correct": 15,
+          "misdetected": 0,
+          "detected": 15,
+          "detectedFilesRate": 65.22,
+          "averageTime": 1.28,
+          "readingRate": 65.22,
+          "effectiveReadingRate": 65.22
+        },
+        "perspective": {
+          "accuracy": 42.86,
+          "precision": 100.0,
+          "totalBarcodes": 35,
+          "correct": 15,
+          "misdetected": 0,
+          "detected": 15,
+          "detectedFilesRate": 42.86,
+          "averageTime": 13.93,
+          "readingRate": 42.86,
+          "effectiveReadingRate": 42.86
+        },
+        "rotations": {
+          "accuracy": 48.87,
+          "precision": 100.0,
+          "totalBarcodes": 133,
+          "correct": 65,
+          "misdetected": 0,
+          "detected": 65,
+          "detectedFilesRate": 61.36,
+          "averageTime": 69.08,
+          "readingRate": 48.87,
+          "effectiveReadingRate": 48.87
+        },
+        "shadows": {
+          "accuracy": 90.0,
+          "precision": 100.0,
+          "totalBarcodes": 20,
+          "correct": 18,
+          "misdetected": 0,
+          "detected": 18,
+          "detectedFilesRate": 85.71,
+          "averageTime": 94.53,
+          "readingRate": 90.0,
+          "effectiveReadingRate": 90.0
+        }
+      }
+    },
+    "OpenCV WeChat": {
+      "version": "opencv-contrib-python 5.1.0",
+      "settings": {
+        "wechat_qrcode_WeChatQRCode": "default, bundled detect/sr models"
+      },
+      "overall": {
+        "accuracy": 29.71,
+        "precision": 100.0,
+        "totalBarcodes": 1232,
+        "correct": 366,
+        "misdetected": 0,
+        "detected": 372,
+        "detectedFilesRate": 65.3,
+        "averageTime": 504.58,
+        "readingRate": 30.19,
+        "effectiveReadingRate": 29.71,
+        "totalAverageReadingRate": 50.11
+      },
+      "categories": {
+        "blurred": {
+          "accuracy": 46.15,
+          "precision": 100.0,
+          "totalBarcodes": 65,
+          "correct": 30,
+          "misdetected": 0,
+          "detected": 31,
+          "detectedFilesRate": 66.67,
+          "averageTime": 517.48,
+          "readingRate": 47.69,
+          "effectiveReadingRate": 46.15
+        },
+        "bright_spots": {
+          "accuracy": 24.74,
+          "precision": 100.0,
+          "totalBarcodes": 97,
+          "correct": 24,
+          "misdetected": 0,
+          "detected": 24,
+          "detectedFilesRate": 68.75,
+          "averageTime": 1216.92,
+          "readingRate": 24.74,
+          "effectiveReadingRate": 24.74
+        },
+        "brightness": {
+          "accuracy": 25.88,
+          "precision": 100.0,
+          "totalBarcodes": 85,
+          "correct": 22,
+          "misdetected": 0,
+          "detected": 22,
+          "detectedFilesRate": 67.86,
+          "averageTime": 1097.48,
+          "readingRate": 25.88,
+          "effectiveReadingRate": 25.88
+        },
+        "close": {
+          "accuracy": 67.5,
+          "precision": 100.0,
+          "totalBarcodes": 40,
+          "correct": 27,
+          "misdetected": 0,
+          "detected": 27,
+          "detectedFilesRate": 67.5,
+          "averageTime": 669.33,
+          "readingRate": 67.5,
+          "effectiveReadingRate": 67.5
+        },
+        "curved": {
+          "accuracy": 43.33,
+          "precision": 100.0,
+          "totalBarcodes": 60,
+          "correct": 26,
+          "misdetected": 0,
+          "detected": 26,
+          "detectedFilesRate": 52.0,
+          "averageTime": 866.12,
+          "readingRate": 43.33,
+          "effectiveReadingRate": 43.33
+        },
+        "damaged": {
+          "accuracy": 32.56,
+          "precision": 100.0,
+          "totalBarcodes": 43,
+          "correct": 14,
+          "misdetected": 0,
+          "detected": 15,
+          "detectedFilesRate": 40.54,
+          "averageTime": 375.87,
+          "readingRate": 34.88,
+          "effectiveReadingRate": 32.56
+        },
+        "glare": {
+          "accuracy": 58.49,
+          "precision": 100.0,
+          "totalBarcodes": 53,
+          "correct": 31,
+          "misdetected": 0,
+          "detected": 31,
+          "detectedFilesRate": 62.0,
+          "averageTime": 556.67,
+          "readingRate": 58.49,
+          "effectiveReadingRate": 58.49
+        },
+        "high_version": {
+          "accuracy": 18.92,
+          "precision": 100.0,
+          "totalBarcodes": 37,
+          "correct": 7,
+          "misdetected": 0,
+          "detected": 7,
+          "detectedFilesRate": 21.21,
+          "averageTime": 511.25,
+          "readingRate": 18.92,
+          "effectiveReadingRate": 18.92
+        },
+        "lots": {
+          "accuracy": 0.0,
+          "precision": 100.0,
+          "totalBarcodes": 420,
+          "correct": 0,
+          "misdetected": 0,
+          "detected": 0,
+          "detectedFilesRate": 0.0,
+          "averageTime": 3927.37,
+          "readingRate": 0.0,
+          "effectiveReadingRate": 0.0
+        },
+        "monitor": {
+          "accuracy": 94.12,
+          "precision": 100.0,
+          "totalBarcodes": 17,
+          "correct": 16,
+          "misdetected": 0,
+          "detected": 16,
+          "detectedFilesRate": 94.12,
+          "averageTime": 340.53,
+          "readingRate": 94.12,
+          "effectiveReadingRate": 94.12
+        },
+        "nominal": {
+          "accuracy": 73.08,
+          "precision": 100.0,
+          "totalBarcodes": 78,
+          "correct": 57,
+          "misdetected": 0,
+          "detected": 58,
+          "detectedFilesRate": 86.15,
+          "averageTime": 57.01,
+          "readingRate": 74.36,
+          "effectiveReadingRate": 73.08
+        },
+        "noncompliant": {
+          "accuracy": 73.08,
+          "precision": 100.0,
+          "totalBarcodes": 26,
+          "correct": 19,
+          "misdetected": 0,
+          "detected": 19,
+          "detectedFilesRate": 93.75,
+          "averageTime": 69.53,
+          "readingRate": 73.08,
+          "effectiveReadingRate": 73.08
+        },
+        "pathological": {
+          "accuracy": 91.3,
+          "precision": 100.0,
+          "totalBarcodes": 23,
+          "correct": 21,
+          "misdetected": 0,
+          "detected": 21,
+          "detectedFilesRate": 91.3,
+          "averageTime": 8.04,
+          "readingRate": 91.3,
+          "effectiveReadingRate": 91.3
+        },
+        "perspective": {
+          "accuracy": 42.86,
+          "precision": 100.0,
+          "totalBarcodes": 35,
+          "correct": 15,
+          "misdetected": 0,
+          "detected": 15,
+          "detectedFilesRate": 42.86,
+          "averageTime": 81.19,
+          "readingRate": 42.86,
+          "effectiveReadingRate": 42.86
+        },
+        "rotations": {
+          "accuracy": 34.59,
+          "precision": 100.0,
+          "totalBarcodes": 133,
+          "correct": 46,
+          "misdetected": 0,
+          "detected": 46,
+          "detectedFilesRate": 84.09,
+          "averageTime": 158.19,
+          "readingRate": 34.59,
+          "effectiveReadingRate": 34.59
+        },
+        "shadows": {
+          "accuracy": 55.0,
+          "precision": 100.0,
+          "totalBarcodes": 20,
+          "correct": 11,
+          "misdetected": 0,
+          "detected": 14,
+          "detectedFilesRate": 92.86,
+          "averageTime": 51.48,
+          "readingRate": 70.0,
+          "effectiveReadingRate": 55.0
+        }
+      }
+    }
+  },
+  "table": {
+    "blurred": {
+      "Dynamsoft": 67.69,
+      "BoofCV": 38.46,
+      "ZXing": 56.92,
+      "ZBar": 35.38,
+      "OpenCV WeChat": 47.69
+    },
+    "bright_spots": {
+      "Dynamsoft": 41.24,
+      "BoofCV": 27.84,
+      "ZXing": 27.84,
+      "ZBar": 19.59,
+      "OpenCV WeChat": 24.74
+    },
+    "brightness": {
+      "Dynamsoft": 81.18,
+      "BoofCV": 78.82,
+      "ZXing": 80.0,
+      "ZBar": 50.59,
+      "OpenCV WeChat": 25.88
+    },
+    "close": {
+      "Dynamsoft": 95.0,
+      "BoofCV": 100.0,
+      "ZXing": 92.5,
+      "ZBar": 12.5,
+      "OpenCV WeChat": 67.5
+    },
+    "curved": {
+      "Dynamsoft": 75.0,
+      "BoofCV": 56.67,
+      "ZXing": 61.67,
+      "ZBar": 35.0,
+      "OpenCV WeChat": 43.33
+    },
+    "damaged": {
+      "Dynamsoft": 60.47,
+      "BoofCV": 16.28,
+      "ZXing": 32.56,
+      "ZBar": 25.58,
+      "OpenCV WeChat": 34.88
+    },
+    "glare": {
+      "Dynamsoft": 84.91,
+      "BoofCV": 32.08,
+      "ZXing": 54.72,
+      "ZBar": 35.85,
+      "OpenCV WeChat": 58.49
+    },
+    "high_version": {
+      "Dynamsoft": 97.3,
+      "BoofCV": 40.54,
+      "ZXing": 97.3,
+      "ZBar": 27.03,
+      "OpenCV WeChat": 18.92
+    },
+    "lots": {
+      "Dynamsoft": 100.0,
+      "BoofCV": 99.76,
+      "ZXing": 100.0,
+      "ZBar": 18.1,
+      "OpenCV WeChat": 0.0
+    },
+    "monitor": {
+      "Dynamsoft": 100.0,
+      "BoofCV": 82.35,
+      "ZXing": 100.0,
+      "ZBar": 0.0,
+      "OpenCV WeChat": 94.12
+    },
+    "nominal": {
+      "Dynamsoft": 93.59,
+      "BoofCV": 89.74,
+      "ZXing": 93.59,
+      "ZBar": 66.67,
+      "OpenCV WeChat": 74.36
+    },
+    "noncompliant": {
+      "Dynamsoft": 96.15,
+      "BoofCV": 3.85,
+      "ZXing": 88.46,
+      "ZBar": 50.0,
+      "OpenCV WeChat": 73.08
+    },
+    "pathological": {
+      "Dynamsoft": 95.65,
+      "BoofCV": 43.48,
+      "ZXing": 43.48,
+      "ZBar": 65.22,
+      "OpenCV WeChat": 91.3
+    },
+    "perspective": {
+      "Dynamsoft": 68.57,
+      "BoofCV": 80.0,
+      "ZXing": 62.86,
+      "ZBar": 42.86,
+      "OpenCV WeChat": 42.86
+    },
+    "rotations": {
+      "Dynamsoft": 99.25,
+      "BoofCV": 96.24,
+      "ZXing": 99.25,
+      "ZBar": 48.87,
+      "OpenCV WeChat": 34.59
+    },
+    "shadows": {
+      "Dynamsoft": 100.0,
+      "BoofCV": 85.0,
+      "ZXing": 95.0,
+      "ZBar": 90.0,
+      "OpenCV WeChat": 70.0
+    },
+    "total average": {
+      "Dynamsoft": 84.75,
+      "BoofCV": 60.69,
+      "ZXing": 74.13,
+      "ZBar": 38.95,
+      "OpenCV WeChat": 50.11
+    }
+  }
+}

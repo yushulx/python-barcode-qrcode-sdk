@@ -1,0 +1,28 @@
+{
+  "comment": "Exact classpath Maven resolves for BoofCV 1.6.0 (boofcv-recognition + boofcv-io). Fetched from Maven Central by prepare_java.py; no Maven install needed.",
+  "base": "https://repo1.maven.org/maven2",
+  "coordinates": [
+    "org.boofcv:boofcv-recognition:1.6.0",
+    "org.georegression:georegression:0.30.2",
+    "org.ddogleg:ddogleg:1.0.0",
+    "org.ejml:ejml-core:0.46.1",
+    "org.ejml:ejml-fdense:0.46.1",
+    "org.ejml:ejml-ddense:0.46.1",
+    "org.ejml:ejml-simple:0.46.1",
+    "org.ejml:ejml-cdense:0.46.1",
+    "org.ejml:ejml-zdense:0.46.1",
+    "org.ejml:ejml-fsparse:0.46.1",
+    "org.ejml:ejml-dsparse:0.46.1",
+    "net.sf.trove4j:trove4j:3.0.3",
+    "org.boofcv:boofcv-ip:1.6.0",
+    "org.boofcv:boofcv-types:1.6.0",
+    "org.boofcv:boofcv-feature:1.6.0",
+    "org.boofcv:boofcv-geo:1.6.0",
+    "org.boofcv:boofcv-io:1.6.0",
+    "org.boofcv:boofcv-sfm:1.6.0",
+    "org.boofcv:boofcv-ip-multiview:1.6.0",
+    "org.boofcv:boofcv-reconstruction:1.6.0",
+    "org.yaml:snakeyaml:2.3",
+    "commons-io:commons-io:2.16.1"
+  ]
+}

@@ -1,7 +1,10 @@
 """Re-run the Dynamsoft column of the PDF417 / QR Code Codepool benchmarks.
 
-Uses the current Dynamsoft Capture Vision Python SDK (3.6.5000, DBR 11.6.5000),
-reproducing the original benchmark's input, format restriction and scoring.
+Uses the Dynamsoft Capture Vision Python SDK pinned in requirements.txt
+(3.6.5000) for the PDF417, Data Matrix and 1D single-engine runs. The QR Code
+five-engine benchmark in qr_code/ uses dynamsoft-barcode-reader-bundle
+11.6.6000 instead. Both reproduce the benchmark's input, format restriction
+and scoring.
 
 Input layout (produced by common/download_dataset.py):
 
