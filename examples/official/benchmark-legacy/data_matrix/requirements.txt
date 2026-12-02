@@ -1,0 +1,10 @@
+# Data Matrix benchmark -- three engines, all with Python APIs.
+dynamsoft-barcode-reader-bundle==11.6.6000
+zxing-cpp==3.2.0.post1
+pylibdmtx==0.1.10
+pillow>=11
+opencv-python>=5
+numpy>=2
+matplotlib>=3.11
+# pylibdmtx 0.1.10 still imports distutils.version, removed in Python 3.12+.
+setuptools

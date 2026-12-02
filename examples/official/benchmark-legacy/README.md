@@ -1,9 +1,10 @@
 # Legacy Barcode Benchmarks — Inputs and Runners
 
-Runnable inputs for four Codepool benchmark articles. PDF417, Data Matrix and
-1D use the `dynamsoft-capture-vision-bundle==3.6.5000` (DBR 11.6.5000) runner in
-`common/`; QR Code uses the five-engine runner in [qr_code](qr_code/README.md)
-with `dynamsoft-barcode-reader-bundle==11.6.6000`.
+Runnable inputs for four Codepool benchmark articles. PDF417 and 1D use the
+`dynamsoft-capture-vision-bundle==3.6.5000` (DBR 11.6.5000) runner in
+`common/`; QR Code and Data Matrix use their own multi-engine runners in
+[qr_code](qr_code/README.md) and [data_matrix](data_matrix/README.md), both
+pinned to `dynamsoft-barcode-reader-bundle==11.6.6000`.
 
 | Article | Dataset | Images | Ground truth |
 |---|---|---:|---:|
@@ -42,10 +43,10 @@ python common/benchmark_dynamsoft.py --dataset datasets/PDF417 --project PDF417 
   --output datasets/PDF417/current_run
 ```
 
-Use `--project PDF417` / `DataMatrix` the same way; for 1D see
-[1d_ean13/README.md](1d_ean13/README.md). QR Code's published numbers come from
-[qr_code/README.md](qr_code/README.md), which runs five engines and pins the
-Barcode Reader bundle.
+Use `--project PDF417` the same way; for 1D see
+[1d_ean13/README.md](1d_ean13/README.md). QR Code and Data Matrix publish results
+from their own multi-engine runners: [qr_code/README.md](qr_code/README.md) and
+[data_matrix/README.md](data_matrix/README.md).
 
 | Option | Meaning |
 |---|---|
@@ -68,8 +69,8 @@ accuracy` keeps large originals at full resolution (`scale_down_threshold`
 99999 instead of 2300), enables the full `localization_modes` list, adds
 `GEM_GRAY_SMOOTH` for QR Code (the five-engine runner in `qr_code/` applies the
 same tuning), and sets `expected_barcodes_count=10` for Data Matrix (its images
-hold up to five codes each). Use `--tuning default` for the out-of-the-box
-figures.
+hold up to five codes each; `data_matrix/` applies the same tuning). Use
+`--tuning default` for the out-of-the-box figures.
 
 ## Metrics
 
@@ -87,7 +88,9 @@ The QR article's "total average" is the unweighted mean of the 16 category
 rates (`totalAverageReadingRate` in `summary.json`). In the five-engine QR run,
 `detected` counts every returned result, matching the article's reading-rate
 definition; the stricter correctly-located ratio is stored as
-`effectiveReadingRate`.
+`effectiveReadingRate`. Data Matrix uses the one-to-one rule — overlap plus
+decoded text, at most one result per ground-truth code — implemented in
+`data_matrix/benchmark_all.py`.
 
 ## Results
 
@@ -95,11 +98,11 @@ definition; the stricter correctly-located ratio is stored as
 |---|---:|---:|
 | PDF417 | 98.86% (87/88) | 194.52 ms |
 | QR Code | 84.75% (16-class avg) | 146.75 ms |
-| Data Matrix | 100% (112/112) | 54.13 ms |
+| Data Matrix | 100% (112/112) | 50.58 ms |
 
-> QR Code comes from the five-engine run in [qr_code/README.md](qr_code/README.md)
-> (dynamsoft-barcode-reader-bundle 11.6.6000). PDF417, Data Matrix and 1D use
-> the 3.6.5000 single-engine runner described above.
+> QR Code and Data Matrix come from their multi-engine runs
+> (dynamsoft-barcode-reader-bundle 11.6.6000). PDF417 and 1D use the 3.6.5000
+> single-engine runner described above.
 
 Per-project details: [pdf417](pdf417/README.md) · [qr_code](qr_code/README.md) ·
 [data_matrix](data_matrix/README.md) · [1d_ean13](1d_ean13/README.md).

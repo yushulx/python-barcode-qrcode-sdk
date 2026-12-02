@@ -24,3 +24,5 @@ dist
 /examples/official/benchmark-legacy/qr_code/.venv/
 /examples/official/benchmark-legacy/qr_code/datasets/
 /examples/official/benchmark-legacy/datasets/
+/examples/official/benchmark-legacy/data_matrix/results/run_*/
+/examples/official/benchmark-legacy/data_matrix/.venv/

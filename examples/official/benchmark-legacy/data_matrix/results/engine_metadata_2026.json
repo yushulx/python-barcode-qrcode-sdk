@@ -1,0 +1,47 @@
+{
+  "Dynamsoft (default)": {
+    "version": "dynamsoft-barcode-reader-bundle 11.6.6000",
+    "settings": {
+      "template": "ReadBarcodes_Default",
+      "format": "BF_DATAMATRIX",
+      "tuning": "default",
+      "details": {}
+    }
+  },
+  "Dynamsoft (tuned)": {
+    "version": "dynamsoft-barcode-reader-bundle 11.6.6000",
+    "settings": {
+      "template": "ReadBarcodes_Default",
+      "format": "BF_DATAMATRIX",
+      "tuning": "tuned",
+      "details": {
+        "expected_barcodes_count": 10,
+        "localization_modes": [
+          2,
+          8,
+          4,
+          16,
+          512,
+          32,
+          128,
+          -1
+        ],
+        "scale_down_threshold": 99999
+      }
+    }
+  },
+  "libdmtx": {
+    "version": "pylibdmtx 0.1.10 / libdmtx 0.7.5",
+    "settings": {
+      "timeout_ms": 8000,
+      "format": "DataMatrix"
+    }
+  },
+  "zxing-cpp": {
+    "version": "zxing-cpp 3.2.0.post1",
+    "settings": {
+      "format": "DataMatrix",
+      "defaults": true
+    }
+  }
+}

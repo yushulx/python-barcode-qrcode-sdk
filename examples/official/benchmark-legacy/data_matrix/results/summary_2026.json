@@ -1,0 +1,259 @@
+{
+  "generated_at": "2026-12-02T02:12:37+00:00",
+  "dataset": {
+    "project": "DataMatrix",
+    "images": 57,
+    "ground_truth_codes": 112,
+    "categories": {
+      "synthetic": 3,
+      "internet": 30,
+      "industrial": 16,
+      "hard_industrial": 8
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel"
+  },
+  "metric": {
+    "readingRate": "one-to-one matches (overlap > 0.20 and decoded text equal) / ground-truth codes",
+    "precision": "(returned results - unmatched results) / returned results",
+    "averageTime": "mean decode-call wall time in ms/image; no file I/O"
+  },
+  "engines": {
+    "Dynamsoft (default)": {
+      "version": "dynamsoft-barcode-reader-bundle 11.6.6000",
+      "settings": {
+        "template": "ReadBarcodes_Default",
+        "format": "BF_DATAMATRIX",
+        "tuning": "default",
+        "details": {}
+      },
+      "overall": {
+        "totalBarcodes": 112,
+        "correct": 95,
+        "detected": 95,
+        "unmatched": 0,
+        "readingRate": 84.82,
+        "precision": 100.0,
+        "averageTime": 11.15
+      },
+      "categories": {
+        "synthetic": {
+          "totalBarcodes": 21,
+          "correct": 18,
+          "detected": 18,
+          "unmatched": 0,
+          "readingRate": 85.71,
+          "precision": 100.0,
+          "averageTime": 18.62
+        },
+        "internet": {
+          "totalBarcodes": 41,
+          "correct": 41,
+          "detected": 41,
+          "unmatched": 0,
+          "readingRate": 100.0,
+          "precision": 100.0,
+          "averageTime": 8.22
+        },
+        "industrial": {
+          "totalBarcodes": 35,
+          "correct": 23,
+          "detected": 23,
+          "unmatched": 0,
+          "readingRate": 65.71,
+          "precision": 100.0,
+          "averageTime": 17.65
+        },
+        "hard_industrial": {
+          "totalBarcodes": 15,
+          "correct": 13,
+          "detected": 13,
+          "unmatched": 0,
+          "readingRate": 86.67,
+          "precision": 100.0,
+          "averageTime": 6.33
+        }
+      }
+    },
+    "Dynamsoft (tuned)": {
+      "version": "dynamsoft-barcode-reader-bundle 11.6.6000",
+      "settings": {
+        "template": "ReadBarcodes_Default",
+        "format": "BF_DATAMATRIX",
+        "tuning": "tuned",
+        "details": {
+          "expected_barcodes_count": 10,
+          "localization_modes": [
+            2,
+            8,
+            4,
+            16,
+            512,
+            32,
+            128,
+            -1
+          ],
+          "scale_down_threshold": 99999
+        }
+      },
+      "overall": {
+        "totalBarcodes": 112,
+        "correct": 112,
+        "detected": 112,
+        "unmatched": 0,
+        "readingRate": 100.0,
+        "precision": 100.0,
+        "averageTime": 50.58
+      },
+      "categories": {
+        "synthetic": {
+          "totalBarcodes": 21,
+          "correct": 21,
+          "detected": 21,
+          "unmatched": 0,
+          "readingRate": 100.0,
+          "precision": 100.0,
+          "averageTime": 78.45
+        },
+        "internet": {
+          "totalBarcodes": 41,
+          "correct": 41,
+          "detected": 41,
+          "unmatched": 0,
+          "readingRate": 100.0,
+          "precision": 100.0,
+          "averageTime": 43.88
+        },
+        "industrial": {
+          "totalBarcodes": 35,
+          "correct": 35,
+          "detected": 35,
+          "unmatched": 0,
+          "readingRate": 100.0,
+          "precision": 100.0,
+          "averageTime": 62.83
+        },
+        "hard_industrial": {
+          "totalBarcodes": 15,
+          "correct": 15,
+          "detected": 15,
+          "unmatched": 0,
+          "readingRate": 100.0,
+          "precision": 100.0,
+          "averageTime": 40.76
+        }
+      }
+    },
+    "libdmtx": {
+      "version": "pylibdmtx 0.1.10 / libdmtx 0.7.5",
+      "settings": {
+        "timeout_ms": 8000,
+        "format": "DataMatrix"
+      },
+      "overall": {
+        "totalBarcodes": 112,
+        "correct": 96,
+        "detected": 97,
+        "unmatched": 1,
+        "readingRate": 85.71,
+        "precision": 98.97,
+        "averageTime": 2203.61
+      },
+      "categories": {
+        "synthetic": {
+          "totalBarcodes": 21,
+          "correct": 14,
+          "detected": 15,
+          "unmatched": 1,
+          "readingRate": 66.67,
+          "precision": 93.33,
+          "averageTime": 206.87
+        },
+        "internet": {
+          "totalBarcodes": 41,
+          "correct": 40,
+          "detected": 40,
+          "unmatched": 0,
+          "readingRate": 97.56,
+          "precision": 100.0,
+          "averageTime": 2502.22
+        },
+        "industrial": {
+          "totalBarcodes": 35,
+          "correct": 28,
+          "detected": 28,
+          "unmatched": 0,
+          "readingRate": 80.0,
+          "precision": 100.0,
+          "averageTime": 2524.17
+        },
+        "hard_industrial": {
+          "totalBarcodes": 15,
+          "correct": 14,
+          "detected": 14,
+          "unmatched": 0,
+          "readingRate": 93.33,
+          "precision": 100.0,
+          "averageTime": 1191.5
+        }
+      }
+    },
+    "zxing-cpp": {
+      "version": "zxing-cpp 3.2.0.post1",
+      "settings": {
+        "format": "DataMatrix",
+        "defaults": true
+      },
+      "overall": {
+        "totalBarcodes": 112,
+        "correct": 73,
+        "detected": 80,
+        "unmatched": 7,
+        "readingRate": 65.18,
+        "precision": 91.25,
+        "averageTime": 4.11
+      },
+      "categories": {
+        "synthetic": {
+          "totalBarcodes": 21,
+          "correct": 21,
+          "detected": 21,
+          "unmatched": 0,
+          "readingRate": 100.0,
+          "precision": 100.0,
+          "averageTime": 0.82
+        },
+        "internet": {
+          "totalBarcodes": 41,
+          "correct": 34,
+          "detected": 39,
+          "unmatched": 5,
+          "readingRate": 82.93,
+          "precision": 87.18,
+          "averageTime": 4.15
+        },
+        "industrial": {
+          "totalBarcodes": 35,
+          "correct": 8,
+          "detected": 8,
+          "unmatched": 0,
+          "readingRate": 22.86,
+          "precision": 100.0,
+          "averageTime": 5.67
+        },
+        "hard_industrial": {
+          "totalBarcodes": 15,
+          "correct": 10,
+          "detected": 12,
+          "unmatched": 2,
+          "readingRate": 66.67,
+          "precision": 83.33,
+          "averageTime": 2.07
+        }
+      }
+    }
+  }
+}
